@@ -36,18 +36,23 @@ export const categories = [
   "Evaluation",
   "Contract",
   "Documents",
+  "Security",
+  "Personnel",
+  "Cloud & API",
+  "Continuity",
+  "Licensing",
 ];
 export const sample =
-  "National Climate Resilience and Digital Monitoring Programme\n" +
+  "National Digital Transformation and Cloud Modernisation Programme\n" +
   [
     "Applicants must provide company registration.",
-    "Bidders must demonstrate relevant climate project experience.",
-    "The technical methodology shall address remote sensor integration.",
-    "Bidders must provide a team roster with qualified personnel.",
+    "Bidders must demonstrate relevant enterprise software development experience.",
+    "The technical methodology shall address cloud infrastructure and API integration.",
+    "Bidders must provide a team roster with qualified technical personnel.",
     "Bidders must hold valid ISO 27001 security certification.",
     "Audited financial statements are required.",
     "An implementation timeline with milestones is required.",
-    "A risk management plan is mandatory.",
+    "A cybersecurity and operational risk management plan is mandatory.",
     "Applicants must submit signed declaration Form A.",
   ]
     .map((x, i) => "§" + (i + 1) + " " + x)
@@ -65,25 +70,72 @@ export function extract(doc, owner) {
           /\b(must|shall|require[ds]?|mandatory|minimum|compulsory|obliged|at least)\b/i.test(
             quote,
           ) && !/\b(not required|not mandatory)\b/i.test(quote);
+        const negated =
+          /\b(not required|not mandatory|need not|no obligation|not necessary)\b/i.test(
+            quote,
+          );
+        const uncertain =
+          /\b(may|could|as appropriate|where possible|if applicable|as needed)\b/i.test(
+            quote,
+          );
+        const scored =
+          /\b(scored?|weight(?:ing)?|points?|evaluation|criteria|scoring)\b/i.test(
+            quote,
+          );
+        const weight = scored
+          ? quote.match(/(\d+(?:\.\d+)?)\s*%/)?.[1]
+          : undefined;
+        const dates = quote.match(/\b\d{4}-\d{2}-\d{2}\b/g) || [];
+        const thresholds =
+          quote.match(
+            /\b(?:USD|BDT|EUR|GBP|INR|SGD)\s*[\d,.]+|\b\d+(?:\.\d+)?\s*(?:%|days?|months?|years?|hours?|minutes?|points?|users?|ms\b)/gi,
+          ) || [];
+        if (negated) mandatory = false;
         if (
           !mandatory &&
+          !negated &&
+          !scored &&
+          !/\b(optional|desirable|preferred|may|recommended|could|SLA|residency|security|licensing|RTO|RPO|cost sharing|funding ceiling|API|support|acceptance|availability|maintenance|documentation)\b/i.test(
+            quote,
+          ) &&
           !/^[-•\d.) ]*(provide|include|supply|submit|attach|ensure|deliver|demonstrate|describe|list|specify)\b|should|deadline|due date|closing|evaluation|criteria|eligible|deliverable|contract|submission|certification|budget|scoring/i.test(
             quote,
           )
         )
           continue;
-        const category =
-          categories[
-            [
-              /eligib|experience|registration|certif|located|country|turnover/i,
-              /technical|method|sensor|software/i,
-              /financ|budget|cost|price/i,
-              /submit|submission|deadline|closing|due date/i,
-              /deliver|milestone|timeline/i,
-              /evaluation|criteria|scoring/i,
-              /contract|liabilit/i,
-            ].findIndex((re) => re.test(quote))
-          ] || "Documents";
+        const category = /eligib|experience|registration|certif|turnover/i.test(
+          quote,
+        )
+          ? "Eligibility"
+          : /security|residency|data protection|sovereignty/i.test(quote)
+            ? "Security"
+            : /personnel|team roster|staff/i.test(quote)
+              ? "Personnel"
+              : /cloud|\bAPI\b/i.test(quote)
+                ? "Cloud & API"
+                : /\b(SLA|RTO|RPO)\b|availability|recovery|maintenance|support/i.test(
+                      quote,
+                    )
+                  ? "Continuity"
+                  : /licens|intellectual property|\bIP\b/i.test(quote)
+                    ? "Licensing"
+                    : /funding|cost.sharing|pricing/i.test(quote)
+                      ? "Financial"
+                      : /acceptance|documentation/i.test(quote)
+                        ? "Deliverables"
+                        : categories[
+                            [
+                              /eligib|experience|registration|certif|located|country|turnover/i,
+                              /technical|method|sensor|software/i,
+                              /financ|budget|cost|price/i,
+                              /submit|submission|deadline|closing|due date/i,
+                              /deliver|milestone|timeline/i,
+                              /evaluation|criteria|scoring/i,
+                              /contract|liabilit/i,
+                            ].findIndex((re) => re.test(quote))
+                          ] || "Documents";
+        if (out.length >= 400)
+          throw Error("Over 400 candidates. Split the document.");
         out.push({
           id: "R-" + id(),
           quote,
@@ -101,6 +153,22 @@ export function extract(doc, owner) {
           owner,
           mandatory,
           original: mandatory,
+          negated,
+          scored,
+          uncertain,
+          dates,
+          thresholds,
+          weight,
+          obligation: mandatory
+            ? "Mandatory"
+            : negated
+              ? "Negated"
+              : scored
+                ? "Scored"
+                : uncertain
+                  ? "Uncertain"
+                  : "Desirable",
+          version: doc.version || 1,
           review: "Pending review",
           gate: "Unknown",
           links: [],
@@ -112,6 +180,11 @@ export function extract(doc, owner) {
               : ({
                   Eligibility: 4,
                   Technical: 2,
+                  "Cloud & API": 2,
+                  Personnel: 6,
+                  Security: 9,
+                  Continuity: 9,
+                  Licensing: 10,
                   Financial: 8,
                   Deliverables: 5,
                   Submission: 10,
@@ -162,6 +235,7 @@ export function rank(r, vault) {
 }
 export const expired = (e) => !!e.expiry && e.expiry < day();
 export const valid = (r, v) =>
+  r.review === "Compliant" &&
   r.links.length > 0 &&
   r.links.every((k) => v.some((e) => e.id === k && !expired(e)));
 export const excluded = (r) =>
@@ -208,14 +282,18 @@ export function bid(o) {
 export const pct = (n, d) => (d ? (100 * n) / d : 0);
 export function supported(s, v, o) {
   const citations = [...s.matchAll(/\[(E-[^\]]+)\]/g)].map((m) => m[1]);
+  const refs = [...s.matchAll(/\bR-[a-z0-9-]+/gi)].map((m) => m[0]);
   return (
+    refs.every((k) => o.rows.some((r) => r.id === k && !excluded(r))) &&
     !!s.trim() &&
     !s.includes("[Input needed]") &&
     citations.length > 0 &&
     citations.every(
       (k) =>
         v.some((e) => e.id === k && !expired(e)) &&
-        o.rows.some((r) => r.links.includes(k)),
+        o.rows.some(
+          (r) => !excluded(r) && compliant(r, v) && r.links.includes(k),
+        ),
     )
   );
 }
@@ -225,15 +303,22 @@ export function assess(o, v) {
   function add(title, path, level = "Critical", r) {
     issues.push({ title, path, level, r, owner: r?.owner || o.manager });
   }
-  if (!o.rows.length) add("Extract requirements", "documents");
+  if (
+    !o.rows.length ||
+    !o.docs.length ||
+    o.rows.some((r) => !o.docs.some((d) => d.id === r.doc))
+  )
+    add("Extract requirements", "documents");
   for (let r of o.rows) {
     if (excluded(r)) continue;
+    if (!r.mandatory && r.review === "Pending review")
+      add("Verify classification · " + r.text, "compliance", "Critical", r);
     const problem =
       r.category === "Eligibility" && r.gate === "Failed"
         ? "Eligibility failed"
         : !r.links.length
           ? "Missing evidence"
-          : !valid(r, v)
+          : r.links.some((k) => !v.some((e) => e.id === k && !expired(e)))
             ? "Expired or missing evidence"
             : !compliant(r, v)
               ? "Review required"
@@ -273,7 +358,7 @@ export function assess(o, v) {
       add(
         "Check conflicting deadline · " + r.quote,
         "compliance",
-        "Advisory",
+        "Critical",
         r,
       );
   }
@@ -286,7 +371,7 @@ export function assess(o, v) {
   const ratio = (f) =>
     mandatory.length
       ? pct(mandatory.filter(f).length, mandatory.length)
-      : o.rows.length
+      : o.rows.length && o.rows.every((r) => r.review !== "Pending review")
         ? 100
         : 0;
   let parts = [
@@ -311,6 +396,12 @@ export function generate(o, v) {
     let rows = o.rows.filter(
       (r) => !excluded(r) && (i < 2 || i === 10 || r.section === i),
     );
+    if (!rows.length)
+      rows = o.rows.filter(
+        (r) =>
+          !excluded(r) &&
+          ({ 3: [2, 5], 7: [5, 2], 9: [2] }[i] || []).includes(r.section),
+      );
     if (!rows.length) rows = o.rows.filter((r) => !excluded(r)).slice(0, 1);
     const intro = [
       "We propose a response to " + o.title + " for " + o.issuer + ".",
@@ -326,6 +417,8 @@ export function generate(o, v) {
       "The following evidence is submitted for review against the stated obligations.",
     ][i];
     return {
+      id: id(),
+      version: 1,
       ok: false,
       text:
         intro +
@@ -333,7 +426,9 @@ export function generate(o, v) {
         rows
           .map((r) => {
             const proof = v
-              .filter((e) => r.links.includes(e.id) && !expired(e))
+              .filter(
+                (e) => compliant(r, v) && r.links.includes(e.id) && !expired(e),
+              )
               .map((e) => e.text.slice(0, 450) + " [" + e.id + "]")
               .join("\n");
             return r.id + " · " + r.text + "\n" + (proof || "[Input needed]");
@@ -368,18 +463,18 @@ export function seed() {
       "Company registration",
     ],
     [
-      "Climate project experience",
-      "Meridian delivered a coastal climate monitoring dashboard for 12 districts.",
+      "Enterprise software development experience",
+      "Meridian delivered an enterprise software platform for 12 district offices.",
       "Project case studies",
     ],
     [
       "Technical methodology",
-      "Remote sensor integration uses a buffered gateway and daily validation.",
+      "Cloud infrastructure supports API integration via an authenticated gateway.",
       "Technical capabilities",
     ],
     [
       "Qualified personnel",
-      "The team roster includes two qualified GIS analysts and a project lead.",
+      "The team roster includes two qualified cloud engineers and a project lead.",
       "Staff qualifications",
     ],
     [
@@ -400,7 +495,7 @@ export function seed() {
     ],
     [
       "Risk management plan",
-      "The risk management plan assigns weekly outage reviews to the delivery lead.",
+      "The cybersecurity and operational risk management plan assigns weekly outage reviews to the delivery lead.",
       "Policies",
     ],
   ].map(([name, text, category, expiry], i) => ({
@@ -409,11 +504,13 @@ export function seed() {
     category,
     expiry,
     id: "E-00" + (i + 1),
+    provenance: "Synthetic Meridian register",
+    issued: day(-365),
   }));
   const ops = [
     [
       sample.split("\n")[0],
-      "Ministry of Environment",
+      "Digital Services Authority",
       "RFP",
       1250000,
       6,
@@ -421,16 +518,16 @@ export function seed() {
       "Review",
     ],
     [
-      "University Research Innovation Grant",
+      "Applied AI and Digital Infrastructure Research Grant",
       "Northbridge University",
       "Grant",
       480000,
       14,
-      "Provide company registration.\nApplicants must demonstrate relevant climate project experience.\nA technical methodology is required.\nSupply a risk management plan.",
+      "Provide company registration.\nApplicants must demonstrate relevant enterprise software development experience.\nA technical methodology is required.\nSupply a risk management plan.",
       "Drafting",
     ],
     [
-      "Enterprise Digital Transformation",
+      "Enterprise Cybersecurity and Digital Transformation Services",
       "Atlas Public Services",
       "Tender",
       850000,
@@ -454,12 +551,14 @@ export function seed() {
     let doc = {
       id: id(),
       name: [
-        "Climate Programme.txt",
+        "Cloud Programme.txt",
         "Research brief.txt",
         "Enterprise terms.txt",
       ][j],
       text,
     };
+    o.fixture = j === 0;
+    o.reference = "MDS-" + (101 + j);
     o.docs = [doc];
     o.rows = extract(doc, o.manager);
     o.rows.forEach((r, i) => {
@@ -497,6 +596,8 @@ export function seed() {
     ops,
     vault,
     current: ops[0].id,
+    schema: 2,
+    reminder: 30,
     log: ops.map((o) => ({
       at: new Date().toISOString(),
       actor: "Demo setup",

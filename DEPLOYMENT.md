@@ -1,0 +1,2 @@
+# Deployment
+Install with npm ci and build with npm run build. Use Vercel with Vite output dist and the supplied rewrites. No API keys required. Verify the linked project before vercel deploy --prod --yes. Confirm /app, /features and /prompt after refresh. Test public workflows before promoting further changes. Roll back to the last known good deployment if necessary. Back up local records before any schema rollback.

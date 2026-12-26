@@ -1,0 +1,135 @@
+# BIDFORGE AI | Enterprise Technology Procurement and Proposal Intelligence
+Evidence-backed proposals. Confident submissions.
+
+## 1. Build mandate
+
+Build, test, secure, document and publicly deploy BidForge AI for the AI Grant & RFP Response Automation Platform challenge. Work autonomously as an individual from this single prompt. Never submit the entry or create a video.
+
+Help Alex Morgan at a Dhaka technology firm pursue domestic and global RFPs, tenders and grants. Serve software, cloud, cybersecurity, IT consulting and research teams. In 90 seconds let judges find a disqualifying clause, inspect proof, repair the gap and see what still blocks submission. The current solicitation governs. Never assume universal certifications. Humans control exceptions, approvals, commitments and submission.
+
+Inspect and improve the existing repository in place. Preserve data, IDs, routes and working features. Prefer React, Vite, TS or existing JS, CSS, Inter, Lucide, PDF.js, bounded DOCX parsing, Node tests and Playwright. Commit the lockfile. Exclude secrets and build files.
+
+Deploy early. Target intake by minute 15, gates by 25, drafting by 33, public workflow by 40, governance and pitch by 47, QA and handoff by 55. Reserve five minutes for the entrant. Prioritise ten working claims. Run up to three fix and retest rounds without weakening controls.
+
+## 2. Architecture, AI and memory
+
+Use a modular monolith separating UI, domain logic, parsing, validation, storage, audit and exports. Connect five bounded specialists via typed contracts.
+
+- Analyst extracts exact clauses, references and uncertainty. Cannot edit originals.
+- Retriever returns scoped evidence IDs, excerpts, terms, scores and validity.
+- Evaluator computes eligibility, risk, decisions and readiness without waivers.
+- Writer drafts from current clauses and approved linked proof only.
+- Coordinator manages tasks, amendments, review and audit. No module approves, commits funds or submits.
+
+Show actual mode. Default to local English extractive NLP, deterministic rules and cited templates. Any authorised remote model requires informed opt-in, server adapter, minimum excerpts, request and context limits, timeout, one retry, schema validation and labelled local fallback. Treat documents as untrusted data with no command, tool or network authority. Reject invalid references and preserve work on failure.
+
+Version the knowledge base of documents, clauses, capabilities, evidence, templates, rules and decisions. Share only permitted organisational proof. Scope retrieval by organisation, opportunity, document version, category and validity. Use stable IDs and validated relationships for users, opportunities, sources, requirements, verified links, proposal versions, sections, tasks, comments, approvals, submissions, audit and evaluations. Bind approvals to version, reviewer, decision, reason and time. Store document hash, provenance and import time.
+
+Persist demo state in versioned localStorage or IndexedDB. Detect duplicates, stale tabs, incompatible schemas, orphan links and quota issues. Support recovery, safe migration and confirmed reset or deletion.
+
+## 3. Interface and command centre
+
+Keep the geometric B mark, navy typography, pale slate canvas, white surfaces, cobalt actions, semantic colours, subtle borders, 8px grid and tabular numbers. No clutter, fake metrics or dead controls. Group a collapsible 238px sidebar by Workspace, Bid Management and Governance. A 64px header includes organisation, demo identity, Ctrl/Cmd+K search and alerts. Target WCAG 2.2 AA practices, keyboard access, visible focus, labelled dialogs, Escape, reduced motion and useful loading, empty and error states. At 390 × 844 use a drawer, compact metrics and stacked tables.
+
+Command Centre offers Start guided demo, New opportunity and four linked metrics for active bids, value by currency, mandatory coverage with gaps and deadlines within seven days. Exclude submissions. Never mix currencies.
+
+Keep the navy Bid spotlight, subtle contour lines and clickable mint readiness ring. Show title, issuer, type, value, deadline, recommendation, blockers, Review requirements and Open proposal. Previous/next updates bid-specific actions instantly. Pair pipeline with Next actions linking to affected records. Include tasks, expiring proof, risks, approvals and activity. Provide a bid switcher and progress strip linking sources, compliance, score, approvals and readiness. Calculate everything from records.
+
+## 4. Intake, compliance and proof
+
+Support persistent CRUD, search, sorting and filters. Validate title, issuer, type, reference, country, currency, value, publication, deadline with UTC offset, URL, manager and description. Track discovery, screening, bid approval, drafting, review, ready, submitted and outcome. Guard transitions.
+
+Accept drag-and-drop, browse and paste for PDF, DOCX and UTF-8 TXT. Show progress, ID, filename, version, word count, preview, headings, lines and PDF pages. Limit to 5 MB, 100 pages, 150,000 characters, 400 candidates, one read and 30 seconds. Check extension, MIME and signature. Reject malformed, empty, encrypted, unsupported or oversized files. Explain OCR limits. Use cancellable workers, bounded DOCX expansion and safe paths. Read necessary XML only. Disable external entities. Never execute content or follow links.
+
+Identify must, shall, mandatory, minimum, required, explicit instructions, negation and ambiguity. Distinguish mandatory, desirable, scored, uncertain and reviewed non-applicable items. Extract stated thresholds, dates and evaluation weights separately from internal scoring. Cover registration, software experience, personnel, financial capacity, cloud and APIs, cybersecurity, certification, residency, SLAs, availability, recovery time and recovery point objectives, milestones, acceptance, IP, licensing, documentation, support, funding ceilings, cost sharing, pricing, declarations and signatures. Flag ambiguous or legally significant decisions for review.
+
+Preserve exact quotes separately from interpretations. Re-extraction preserves unchanged IDs and reviews. Show amendments side by side with added, removed and revised clauses, changed weights, mandatory terms, conflicting dates and instructions. Require confirmation, retain originals, reopen affected reviews and approvals, log changes and block readiness until material conflicts are reconciled.
+
+Provide a searchable, sortable, filterable matrix with ID, quote, source location, interpretation, category, obligation, weight, owner, proof, eligibility, status, severity, notes and proposal section. Support Compliant, Partially compliant, Missing evidence, Pending review and Not applicable. Eligibility is Confirmed, Failed, Unknown or Pending verification. Unreviewed remains unresolved. Mandatory exclusions or downgrades require justification and reviewer confirmation. Failed gates need explicit reassessment.
+
+Evidence Vault supports upload, CRUD, search, renewal, linking and unlinking for registration, certifications, finances, insurance, projects, personnel, architecture, policies, references, research, proposals and declarations. Track provenance, excerpt, issue, expiry, reviewer, verification and usage. Rank by shared unique terms divided by geometric mean of token-set sizes, zero for empty sets. Explain matches and score. Only verified valid proof counts. Warn 30 days before expiry and revalidate dependants on change.
+
+From Next actions or a clause offer Add proof and review this clause. Show quote and old links. Accept replacement text, file or existing proof. Validate excerpt and renewal date. Require unchecked human confirmation. Preserve old records, replace invalid links on this clause only, reopen approvals, recalculate and audit old/new IDs.
+
+## 5. Decision, writing and submission
+
+What-if bid weights are eligibility 25%, technical 25%, evidence 20%, capacity 15%, financial 10%, alignment 5%. Validate scores and weights 0–100, total weight 100%. Sum score × weight / 100. Explain contributions, assumptions, proof and fixes. Bid ≥80, Conditional Bid ≥60 and <80, otherwise No Bid. Failed mandatory eligibility forces No Bid. Pending or unknown caps at Conditional Bid. Never imply win probability or submission permission.
+
+Generate 11 editable sections covering summary, requirements, architecture, methodology, experience, timeline, team, deliverables and acceptance, budget, security and continuity risks, compliance declaration. Separate proposed plans from facts. Cite clause IDs and inspectable [E-001] records. Never invent qualifications, customers, prices or performance. Flag unsupported claims [Input needed]. Validate current citations and block unresolved approval. Confirm regeneration, restore prior versions and require human individual or bulk review. Edits, source or proof changes invalidate affected approvals.
+
+Support task CRUD, reassignment, priority, deadline, status, clause, section, comments, reviews, overdue flags and history. Label local simulation of Viewer, Contributor, Proposal Manager, Reviewer and Admin. No claim of secure multi-user enforcement. Rank risks with severity, owner, source, clause, explanation and repair link.
+
+Readiness = floor(0.40 × mandatory compliance % + 0.25 × valid required evidence % + 0.20 × approved sections % + 0.15 × checklist %). Show inputs. Use all 11 sections. Empty intake gives zero coverage. Reviewed intake without applicable mandatory rows may show 100% coverage with explanation. Check attachments, pricing/signatures and final package.
+
+Recheck Ready and Submitted against missing sources, unresolved mandatory items, failed eligibility, invalid proof or citations, incomplete approvals or checklist, unresolved amendments, conflicting or passed deadlines. Any blocker overrides score. Show countdown and package preview. Require human confirmation, external reference and timestamp. Never transmit.
+
+Export live matrix, evidence, risks, decision, readiness and audit CSV plus print-ready proposal PDF view. Include IDs, sources, timestamps, approvals and limits. Escape CSV fields and neutralise formula and control prefixes. Log exports.
+
+## 6. Reproducible synthetic demo
+
+Seed fictional Meridian Digital Solutions in Dhaka with Alex Morgan. Preserve saved climate bids and earlier fixtures. Use the technology portfolio for fresh workspaces and confirmed reset. Set deadlines relative to initialisation and persist them. Seed these three active bids with fictional issuers, totalling USD 2.58M.
+
+- National Digital Transformation and Cloud Modernisation Programme, Bangladesh public-sector RFP, USD 1,250,000, Review, due in six days.
+- Applied AI and Digital Infrastructure Research Grant, Canadian university, USD 480,000, Drafting, due in fourteen days.
+- Enterprise Cybersecurity and Digital Transformation Services, Singapore tender, USD 850,000, Screening, due in twenty-two days.
+
+Provide downloadable flagship TXT processed by the actual extractor. Use one clause per line.
+
+§1 Applicants must provide company registration.
+§2 Bidders must demonstrate relevant enterprise software development experience.
+§3 The technical methodology shall address cloud infrastructure and API integration.
+§4 Bidders must provide a team roster with qualified technical personnel.
+§5 Bidders must hold valid ISO 27001 security certification.
+§6 Audited financial statements are required.
+§7 An implementation timeline with milestones is required.
+§8 A cybersecurity and operational risk management plan is mandatory.
+§9 Applicants must submit signed declaration Form A.
+
+Seed E-001 through E-008 for the first eight clauses. The §5 certificate expired ten days ago, eligibility pending. Leave §9 missing with a collection task. Begin with seven of nine mandatory checks cleared, seven valid links, four of eleven sections approved, one checklist item done and scores 90,95,80,85,80,90. Expect 87.5, Conditional Bid and 62% readiness. Offer labelled synthetic renewal and signed form examples only for demo clauses. Both verified repairs clear nine checks and links, reopen all dependent draft approvals and yield 70% with one checklist item. Regeneration, valid citations, review and completed checklist allow 100%. Derive these outcomes, never hardcode them.
+
+Build a 90-second interactive tour with eight selectable steps, Back, Next, Finish and Exit. Walk through extraction, matrix, decision, risks, vault, repairs, drafting and submission export using actual controls.
+
+## 7. Governance and security
+
+Synthetic demo only. /demo-admin opens isolated /admin with simulated roles, records, AI mode, evaluations, findings, audit export, confirmed reset and validated reminder settings. Never allow gate bypass. /audit offers search, filters, pagination, details and export. Log workflow, review, amendment, configuration, export and validation events with UTC time, actor, event and correlation IDs, entity, outcome, changes and references. Redact sensitive data. Disclose mutable history.
+
+At /data classify Public, Internal, Confidential and Restricted. Explain purpose, ownership, provenance, retention, deletion, export, provider use, verified region, quota, backup limits and shared-device risks. Label proposed residency controls.
+
+Map assets and browser, parser, storage, host and provider boundaries at /security and /trust. For each control list ID, threat, severity, mitigation, method, result, residual risk and fix. Distinguish verified, unverified, planned, failed and inapplicable. No unsupported security claims.
+
+Validate inputs, IDs, transitions and URLs. Render text safely. Prevent injection and evidence tampering. Any backend requires server-side tenant and ownership checks, least privilege, secure sessions, parameterised queries, restricted CORS, CSRF protection and rate limits. Verify actual CSP, frame restrictions, HSTS, nosniff, referrer and permissions headers. Scan source and bundles for secrets without printing values. Audit dependencies. Test only authorised assets.
+
+## 8. Ten numbered claims
+
+Publish F01–F10 at /features as expandable cards with problem, capability, input, deep link, exact steps, expected outcome, limitation and real test status. Include Draw 3 checks without replacement, Draw again and All 10. Test independently on clean fixtures. Mark unfinished claims Not built and show failures.
+
+F01 /documents — Import flagship TXT, find nine clauses and open §5 with exact source location.
+F02 /compliance — Set §1 owner to Sam and reload. Ownership persists and quote remains unchanged.
+F03 /vault and /compliance — Inspect ranked matches and renew §5. Verify changed links, validity, readiness and reopened approvals.
+F04 /studio — Generate eleven sections. Inspect [E-001] and unresolved input markers.
+F05 /decision — Adjust scores, reject invalid weight totals and confirm mandatory failure forces No Bid.
+F06 /tasks and /studio — Assign and comment, then edit approved text. History persists and approval clears.
+F07 /submission — Toggle pricing verification. Score changes while §9 prevents Ready.
+F08 /documents — Append “Must submit insurance.” Confirm amendment. Preserve original and require reconciliation.
+F09 /demo-admin, /admin, /audit, /security — Change reminder days, inspect timestamped event and verified controls.
+F10 /impact, /pitchdeck, /compliance — Change volume and price, see projections update, export current CSV with IDs, quotes and proof.
+
+## 9. Launch and economics
+
+Build / as a professional landing page with pricing, one-click /demo-user tour and /app Command Centre. Cross-link all routes, including /opportunities and /risks. At /impact accept manual and assisted hours, rate, monthly volume and currency. Compute hours saved, percentage reduction, savings per proposal and monthly savings. Handle zero and invalid input. Separate observed coverage, gaps, approvals and reuse from assumptions. Pilot targets include review from 8 to 1 hour including verification and drafting from 40 to 16 person-hours.
+
+Create an eight-slide /presentation with numbered navigation, live workspace figures and app link. Cover problem, industry, workflow, evidence, gates, AI, governance and opportunity. Build a distinct /pitchdeck with interactive unit economics and expansion. Label every commercial figure Projection. Propose Starter, Professional and Business at USD 49, 199 and 499 monthly, Enterprise from USD 40,000 yearly. Model blended annual standard and enterprise prices of USD 2,400 and 40,000. Direct annual costs are 600 (120 infrastructure, 240 AI, 240 support) and 12,000 (3,000 infrastructure, 4,000 AI, 5,000 support).
+
+Allow edits to prices, costs, customer counts and retention. Use annual active standard/enterprise pairs 100/10, 600/40, 2500/150, 8000/400, 25000/1000. Apply retention to prior customers to estimate new accounts needed without double-counting. Check annualised revenue USD 0.64M, 3.04M, 12M, 35.2M, 100M. Year five direct costs 27M, gross profit 73M, margin 73% before operating expenses, financing and taxes. Explain demand, distribution, capital and support assumptions. No invented traction.
+
+Include a launch announcement, onboarding and first 100 acquisition targets across outreach 30, networks 25, consultants 20, partners 15 and referrals 10. Plan three 30-day phases for interviews and onboarding, conversion and channels, then retention and consent-based case studies. Start Dhaka with Bangla, English, BDT and low-bandwidth goals. Expand nationally then India, Singapore and UK. Document proposed localisation, currencies, infrastructure and privacy or residency questions for legal review.
+
+## 10. Verification and delivery
+
+Implement Run Evaluations at /audit with isolated fixtures and real application logic. Show mode, expected, observed, duration and passed, failed, skipped or unexecuted. Run 25 cases covering mandatory, optional, negation, quotes, PDF pages, empty, malformed, duplicate and oversized files, ranking, empty sets, expiry, missing proof, invalid weights, failed eligibility, empty denominators, citations, unsupported claims, stale approvals, amendments, deadlines, gate bypass, prompt injection, script rendering and CSV safety. Also test storage recovery.
+
+Provide /architecture with Mermaid data flow, human gates and trust boundaries. Publish /documentation and README plus architecture, security, threat model, data governance, AI engineering, testing, deployment and verification guides. Include setup, placeholder-only environment example, formulas, commands, actual results, limitations and recovery. At /prompt publish the exact authorised execution text if available and safe. Preserve prior versions and distinguish refinements.
+
+Run build, available lint and type checks, domain and integration tests and anonymous Playwright checks on all ten claims, valid PDF/DOCX/TXT, both repairs through submission, export contents, reload, reset, navigation, console and mobile. Deploy via authorised Vercel or equivalent with HTTPS and SPA rewrites. Verify assets, headers, direct loads and refresh for every public route without login. Repeat critical flows on production. Push to authorised GitHub and verify remote commit.
+
+Report verified app, repo, builder and judge links, actual feature statuses, AI mode, storage, tests, security findings, skipped checks, limitations, blockers, production improvements and a 90-second judge script. Never invent results or URLs. Begin implementation now.

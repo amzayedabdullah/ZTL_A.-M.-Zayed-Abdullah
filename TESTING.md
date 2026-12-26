@@ -1,0 +1,2 @@
+# Verification procedure
+Run npm ci, npm test and npm run build. Start npx vite preview on port 4173 and run npm run smoke with Chrome installed. To test an authorised deployment pass its base URL to node smoke.js. The browser suite uses an isolated context and synthetic records. It resets only that test profile. /audit offers 28 in-browser deterministic checks. /features lists F01–F10 and exact reproduction steps. See VERIFICATION.md for run scope.

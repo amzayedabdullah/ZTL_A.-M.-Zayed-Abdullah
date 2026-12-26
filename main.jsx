@@ -74,6 +74,23 @@ import {
   seed,
   csv,
 } from "./engine";
+import {
+  key,
+  loadWorkspace,
+  commit,
+  now,
+  event,
+  approve,
+  markVerified,
+  maySubmit,
+  duplicate,
+  versionDraft,
+  changes,
+  hashText,
+} from "./workspace";
+import { Audit, Admin } from "./Governance";
+import { Landing, Pitch } from "./Launch";
+import "./v2.css";
 import { Info } from "./info";
 import { Focus, Actions } from "./Focus";
 import "./polish.css";
@@ -106,18 +123,15 @@ const names = {
 };
 const path = () => {
   let p = location.pathname.split("/")[1];
+  if (!p) return "home";
+  if (p === "demo-user") return "documents";
   return p === "demo-admin"
     ? "admin"
     : Object.hasOwn(nav, p) || Object.hasOwn(names, p)
       ? p
       : "app";
 };
-const key = "bidforge-v1";
-let saved = localStorage.getItem(key);
-if (!saved) {
-  saved = JSON.stringify(seed());
-  localStorage.setItem(key, saved);
-}
+let saved;
 const money = (n, c) =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -145,7 +159,7 @@ const stages = [
 const flow = [
   [
     "documents",
-    "A missing form can disqualify a strong bid. Open the climate source and re-run extraction. Identical clauses keep their reviews.",
+    "A missing form can disqualify a strong bid. Open the flagship source and re-run extraction. Identical clauses keep their reviews.",
   ],
   [
     "compliance",
@@ -155,11 +169,11 @@ const flow = [
   ["risks", "Inspect critical blockers. Each row leads to the affected work."],
   [
     "vault",
-    "Edit ISO 27001 with a future expiry and renewal text. Add evidence named Form A with a synthetic signature record.",
+    "Inspect the expired ISO 27001 record. Next, add a renewal and a signed Form A directly from their clauses.",
   ],
   [
     "compliance",
-    "Confirm §5 eligibility and mark it compliant. Link Form A to §9 and mark it compliant.",
+    "Open §5 and §9 in turn. Choose Add proof, use the synthetic example and verify the excerpt before linking.",
   ],
   [
     "studio",
@@ -239,7 +253,9 @@ function App() {
     [q, query] = state(""),
     [filter, filterBy] = state("All"),
     [sort, sortBy] = state("Deadline"),
-    [step, tour] = state(-1),
+    [collapsed, collapse] = state(false),
+    [matrixSort, setMatrixSort] = state("Source"),
+    [step, tour] = state(location.pathname.startsWith("/demo-user") ? 0 : -1),
     [toast, tell] = state(""),
     [busy, wait] = state(false),
     [change, tick] = state(0);
@@ -290,35 +306,42 @@ function App() {
     return () => window.removeEventListener("keydown", fn);
   }, []);
   function save(action, entity = o?.title || "Workspace") {
-    for (let x of db.ops)
+    for (const x of db.ops) {
+      versionDraft(x);
       if (x.stage === "Ready" && assess(x, db.vault).blocked)
         x.stage = "Review";
-    if (localStorage.getItem(key) !== saved) {
-      alert("Workspace changed in another tab. Reload before editing.");
-      location.reload();
-      return false;
     }
     if (action)
-      log.unshift({
-        at: new Date().toISOString(),
-        actor: "Alex Morgan",
-        action,
-        entity,
-      });
+      log.unshift(
+        event(
+          action,
+          entity,
+          arguments[2] || o?.id || "workspace",
+          arguments[3],
+          arguments[4],
+        ),
+      );
     try {
-      const next = JSON.stringify(db);
-      localStorage.setItem(key, next);
-      saved = next;
+      saved = commit(localStorage, saved, db);
       set({ ...db });
       if (action) tell(action);
       return true;
-    } catch {
-      alert("Storage full. Change discarded. Remove large documents.");
-      set(JSON.parse(saved) || seed());
+    } catch (e) {
+      alert(
+        e.message.includes("another tab")
+          ? e.message
+          : "Storage unavailable. Change rolled back. Export records or reduce document size.",
+      );
+      open(null);
+      set(JSON.parse(saved));
       return false;
     }
   }
   function go(p, x) {
+    if (p === "demo-user") {
+      location.assign("/demo-user");
+      return;
+    }
     if (x) {
       db.current = x.id;
       save();
@@ -448,7 +471,7 @@ function App() {
         ? "Failed"
         : !r.links.length
           ? "Missing evidence"
-          : !valid(r, v)
+          : r.links.some((k) => !v.some((e) => e.id === k && !expired(e)))
             ? "Expired"
             : compliant(r, v)
               ? "Compliant"
@@ -716,9 +739,11 @@ function App() {
                 "opportunities",
               ],
               [
-                "Expiring in 30 days",
-                v.filter((e) => e.expiry && e.expiry <= day(30) && !expired(e))
-                  .length,
+                "Expiring in " + db.reminder + " days",
+                v.filter(
+                  (e) =>
+                    e.expiry && e.expiry <= day(db.reminder) && !expired(e),
+                ).length,
                 "vault",
               ],
               [
@@ -764,6 +789,13 @@ function App() {
       try {
         cb(await read(f), f.name);
       } catch (e) {
+        save(
+          "File validation rejected",
+          o?.title,
+          o?.id,
+          "Rejected",
+          "Validation",
+        );
         alert("Cannot read file. " + e.message);
       } finally {
         wait(false);
@@ -794,9 +826,18 @@ function App() {
       </label>
     );
   }
-  function process(doc, prior) {
+  async function process(doc, prior, confirmed = false) {
+    if (busy) return;
+    wait(true);
     try {
       if (doc.text.length > 150000) return alert("Maximum 150,000 characters.");
+      if (duplicate(o, doc)) return alert("Already imported. Use Re-extract.");
+      const changed = prior && doc.text !== prior.text;
+      doc.version = prior ? (prior.version || 1) + (changed ? 1 : 0) : 1;
+      doc.hash = await hashText(doc.text);
+      doc.imported = prior && !changed ? prior.imported : now();
+      doc.provenance =
+        prior && !changed ? prior.provenance : "User-provided text";
       let rows = extract(doc, o.manager);
       if (!rows.length)
         return alert(
@@ -809,29 +850,51 @@ function App() {
           let match = old.find((x) => x.quote === r.quote && !used.has(x.id));
           if (match) {
             used.add(match.id);
-            return { ...match, ref: r.ref, source: doc.name };
+            return {
+              ...match,
+              ref: r.ref,
+              source: doc.name,
+              version: doc.version,
+            };
           }
           return r;
         });
         if (doc.text !== prior.text) {
-          let diff =
-            "Removed or changed:\n" +
-            old
-              .filter((r) => !used.has(r.id))
-              .map((r) => r.quote)
-              .join("\n") +
-            "\nAdded or revised:\n" +
-            rows
-              .filter((r) => !used.has(r.id))
-              .map((r) => r.quote)
-              .join("\n");
-          if (
-            !confirm(
-              diff.slice(0, 1800) + "\nReplace source and reopen approvals?",
-            )
-          )
+          const delta = changes(old, rows);
+          if (!confirmed) {
+            edit("Review changes", { prior, doc, delta });
             return;
-          o.amend = diff;
+          }
+          const { history = [], ...previous } = prior;
+          doc.history = [
+            ...history,
+            { ...previous, rows: structuredClone(old) },
+          ];
+          for (const t of o.tasks)
+            if (
+              old.some((r) => t.requirement === r.id) &&
+              !used.has(t.requirement)
+            ) {
+              t.previousRequirement = t.requirement;
+              t.requirement = "None";
+            }
+          const diff = delta
+            .map(({ before, after }) =>
+              [
+                before && "Previous · " + before.quote,
+                after && "Revised · " + after.quote,
+              ]
+                .filter(Boolean)
+                .join("\n"),
+            )
+            .join("\n\n");
+          o.amend = [
+            o.amend,
+            diff ||
+              "Document wording changed. Review the original and current versions.",
+          ]
+            .filter(Boolean)
+            .join("\n");
           invalidate(o);
         }
         o.rows = o.rows.filter((r) => r.doc !== prior.id);
@@ -844,10 +907,24 @@ function App() {
       }
       o.rows.push(...rows);
       if (o.stage === "Discovered") o.stage = "Screening";
-      if (save("Extracted " + rows.length + " requirements · " + doc.name))
+      if (
+        save(
+          (changed ? "Amended · approvals reopened · " : "") +
+            "Extracted " +
+            rows.length +
+            " requirements · " +
+            doc.name,
+          o.title,
+          doc.id,
+          "Saved",
+          "Source",
+        )
+      )
         go("compliance");
     } catch (e) {
       alert(e.message);
+    } finally {
+      wait(false);
     }
   }
   function dialog() {
@@ -872,6 +949,7 @@ function App() {
         return alert("Complete all required fields.");
       let action = k,
         entity = o?.title;
+      if (k === "Review changes") return process(x.doc, x.prior, true);
       if (opp) {
         d.deadline = d.deadline + ":00" + d.zone;
         if (
@@ -885,6 +963,13 @@ function App() {
         } catch {
           return alert("Use a three-letter currency code.");
         }
+        if (
+          !/^[A-Z]{3}$/.test(d.currency) ||
+          (d.url && !/^https?:\/\//i.test(d.url))
+        )
+          return alert("Check currency or URL.");
+        if (!x.record && !stages.includes(d.stage))
+          return alert("Use submission review to change stage.");
         d.value = Number(d.value);
         if (x.id) {
           if (
@@ -895,7 +980,12 @@ function App() {
           Object.assign(x, d);
           invalidate(x);
         } else {
-          let newOp = create(d);
+          let newOp = create({
+            ...d,
+            proposalId: id(),
+            proposalVersion: 0,
+            organisation: db.org.id,
+          });
           ops.unshift(newOp);
           db.current = newOp.id;
         }
@@ -915,6 +1005,8 @@ function App() {
           text: d.text.trim(),
           category: d.category,
           expiry: d.expiry,
+          issued: day(),
+          provenance: "Reviewer-provided proof",
         };
         if (
           expired(record) ||
@@ -932,6 +1024,7 @@ function App() {
           record.id,
         ];
         x.review = "Compliant";
+        markVerified(x);
         if (x.category === "Eligibility") x.gate = "Confirmed";
         x.notes =
           (x.notes ? x.notes + "\n" : "") +
@@ -985,9 +1078,33 @@ function App() {
           d.gate +
           " · " +
           d.links.join(", ");
+        if (
+          x.gate === "Failed" &&
+          d.gate !== "Failed" &&
+          (!d.notes.trim() ||
+            !confirm(
+              "Confirm eligibility reassessment against the supporting records?",
+            ))
+        )
+          return alert("Explain eligibility reassessment in review notes.");
+        if (
+          d.review === "Compliant" &&
+          (x.review !== d.review ||
+            x.gate !== d.gate ||
+            x.links.join() !== d.links.join() ||
+            x.text !== d.text) &&
+          !confirm(
+            "Confirm you verified these records against the current clause?",
+          )
+        )
+          return;
+        action += " · " + d.owner + " · approvals reopened";
         Object.assign(x, d);
+        markVerified(x);
         invalidate(o);
       } else if (evi) {
+        if (d.issued && (d.issued > day() || (d.expiry && d.issued > d.expiry)))
+          return alert("Check issue and expiry dates.");
         if (!d.text.trim() || d.text.length > 150000)
           return alert("Add up to 150,000 characters of supporting text.");
         if (x.id) {
@@ -996,17 +1113,53 @@ function App() {
         } else v.push({ ...d, id: "E-" + id() });
         entity = d.name;
       } else if (task) {
-        if (x.id) Object.assign(x, d);
-        else o.tasks.push({ ...d, id: id() });
-        action = d.title + " · " + d.status;
+        if (
+          d.requirement !== "None" &&
+          !o.rows.some((r) => r.id === d.requirement)
+        )
+          return alert("Select a current requirement.");
+        const t = x.id ? x : { id: id() };
+        const entry = {
+          id: id(),
+          at: now(),
+          by: db.user.name,
+          owner: d.owner,
+          status: d.status,
+          comment: d.comments !== x.comments ? d.comments : "",
+        };
+        Object.assign(t, d);
+        (t.history ??= []).unshift(entry);
+        if (!x.id) o.tasks.push(t);
+        action =
+          d.title +
+          " · " +
+          d.owner +
+          " · " +
+          d.status +
+          (entry.comment ? " · Comment updated" : "");
       } else if (k === "Record submission") {
-        if (assess(o, v).blocked || o.stage !== "Ready" || o.record)
-          return alert("Recheck readiness.");
-        o.record = { ref: d.reference, at: new Date().toISOString() };
+        if (!maySubmit(o, v)) return alert("Recheck readiness.");
+        o.record = {
+          id: id(),
+          ref: d.reference,
+          at: now(),
+          proposal: o.proposalId,
+          version: o.proposalVersion,
+          sections: o.draft.map((s) => s.approval?.id),
+          hashes: o.docs.map((d) => d.hash),
+        };
         o.stage = "Submitted";
         action += " · " + d.reference;
       }
-      if (save(action, entity)) {
+      if (
+        save(
+          action,
+          entity,
+          x.id || (task ? o.tasks.at(-1).id : evi ? v.at(-1).id : db.current),
+          "Saved",
+          k,
+        )
+      ) {
         open(null);
         if (opp && !x.id) go("documents");
       }
@@ -1048,6 +1201,8 @@ function App() {
       );
     return (
       <dialog
+        key={k}
+        aria-label={k}
         ref={(el) => {
           if (el && !el.open) el.showModal();
         }}
@@ -1077,10 +1232,43 @@ function App() {
         ) : (
           <form key={k} onSubmit={form}>
             <div className="grid">
+              {k === "Review changes" && (
+                <div className="wide">
+                  <p>
+                    Confirm the revision to retain the previous source, reopen
+                    approvals and require reconciliation. Check dates, weights
+                    and mandatory terms.
+                  </p>
+                  <div className="comparison">
+                    <b>Original · v{x.prior.version}</b>
+                    <b>Revised · v{x.doc.version}</b>
+                    {x.delta.map(({ before, after }, index) => (
+                      <React.Fragment key={index}>
+                        <blockquote>
+                          {before?.quote || "Added clause"}
+                        </blockquote>
+                        <blockquote>
+                          {after?.quote || "Removed clause"}
+                        </blockquote>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                  <details>
+                    <summary>Compare full text</summary>
+                    <div className="comparison">
+                      <pre>{x.prior.text}</pre>
+                      <pre>{x.doc.text}</pre>
+                    </div>
+                  </details>
+                </div>
+              )}
               {opp && (
                 <>
                   {f("title", "Opportunity title", "text", true)}
                   {f("issuer", "Issuing organisation", "text", true)}
+                  {f("reference", "Reference", "text", false, {
+                    maxLength: 120,
+                  })}
                   {sel("type", "Type", ["RFP", "Grant", "Tender"])}
                   {f("country", "Country", "text", true)}
                   {f("value", "Estimated value", "number", true, {
@@ -1150,6 +1338,8 @@ function App() {
                         "Submission forms",
                       ])}
                       {f("expiry", "Expiry", "date")}
+                      {f("issued", "Issued", "date", false, { max: day() })}
+                      {f("provenance", "Provenance")}
                     </>
                   )}
                   {f(
@@ -1180,6 +1370,20 @@ function App() {
                   {sel("section", "Section", ["None", ...sections])}
                   {f("description", "Description", "area")}
                   {f("comments", "Review comments", "area")}
+                  {!!x.history?.length && (
+                    <details className="wide">
+                      <summary>Task history ({x.history.length})</summary>
+                      {x.history.map((h) => (
+                        <blockquote key={h.id}>
+                          {h.owner} · {h.status}
+                          <p>{h.comment}</p>
+                          <small>
+                            {h.by} · {h.at}
+                          </small>
+                        </blockquote>
+                      ))}
+                    </details>
+                  )}
                 </>
               )}
               {repair && <Repair x={x} o={o} v={v} fileInput={fileInput} />}
@@ -1188,7 +1392,25 @@ function App() {
                   <blockquote className="wide">
                     {x.quote}
                     <small>
-                      {x.id} · {x.source} · {x.ref}
+                      {x.id} · {x.source} · {x.ref} · v{x.version || 1}
+                    </small>
+                    <small>
+                      Source classification · {x.obligation}{" "}
+                      {x.scored ? " · Scored" : ""}{" "}
+                      {x.weight ? " · Evaluation weight " + x.weight + "%" : ""}{" "}
+                      {x.uncertain || x.category === "Eligibility"
+                        ? " · Human verification required"
+                        : ""}
+                    </small>
+                    <small>
+                      {[...(x.thresholds || []), ...(x.dates || [])].join(
+                        " · ",
+                      )}{" "}
+                      {x.verification &&
+                        " · Last review " +
+                          x.verification.by +
+                          " " +
+                          x.verification.at}
                     </small>
                   </blockquote>
                   {!o.record && !valid(x, v) && x.gate !== "Failed" && (
@@ -1258,7 +1480,8 @@ function App() {
                           {e.name} · {e.id} {expired(e) && " · EXPIRED"}
                           <small>{e.text.slice(0, 170)}</small>
                           <small>
-                            Matches · {e.words.join(", ") || "none"}
+                            Relevance {Math.round(e.score * 100)}% · Matches ·{" "}
+                            {e.words.join(", ") || "none"}
                           </small>
                         </span>
                       </label>
@@ -1288,11 +1511,13 @@ function App() {
                 </button>
               )}
               <button disabled={busy} className="primary">
-                {repair
-                  ? "Verify and link proof"
-                  : doc
-                    ? "Extract requirements"
-                    : "Save changes"}
+                {k === "Review changes"
+                  ? "Apply amendment"
+                  : repair
+                    ? "Verify and link proof"
+                    : doc
+                      ? "Extract requirements"
+                      : "Save changes"}
               </button>
             </footer>
           </form>
@@ -1375,7 +1600,7 @@ function App() {
               action={
                 <div className="row">
                   <button
-                    onClick={() => download("Climate Programme.txt", sample)}
+                    onClick={() => download("Cloud Programme.txt", sample)}
                   >
                     <Download />
                     Sample RFP
@@ -1400,7 +1625,21 @@ function App() {
                     {d.name} · {d.text.trim().split(/\s+/).length} words ·{" "}
                     {o.rows.filter((r) => r.doc === d.id).length} requirements
                   </summary>
+                  <p>
+                    {d.id} · v{d.version} · {d.imported} · {d.provenance}
+                  </p>
+                  <small style={{ overflowWrap: "anywhere" }}>
+                    SHA-256 · {d.hash}
+                  </small>
                   <pre>{d.text}</pre>
+                  {d.history?.map((h) => (
+                    <details key={h.version}>
+                      <summary>
+                        Original v{h.version} · {h.name}
+                      </summary>
+                      <pre>{h.text}</pre>
+                    </details>
+                  ))}
                   <div className="row">
                     <button onClick={() => process({ ...d }, d)}>
                       Re-extract
@@ -1435,10 +1674,27 @@ function App() {
               filter,
             ),
         );
+        if (matrixSort !== "Source")
+          rows.sort((a, b) =>
+            (matrixSort === "Status" ? status(a) : a[matrixSort]).localeCompare(
+              matrixSort === "Status" ? status(b) : b[matrixSort],
+            ),
+          );
         return (
           <Box>
             <header>
               {search}
+              <select
+                aria-label="Order requirements"
+                value={matrixSort}
+                onChange={(e) => setMatrixSort(e.target.value)}
+              >
+                {["Source", "category", "owner", "Status"].map((s) => (
+                  <option key={s} value={s}>
+                    Sort · {s}
+                  </option>
+                ))}
+              </select>
               {select([
                 "Mandatory",
                 "Optional",
@@ -1493,7 +1749,14 @@ function App() {
                       </td>
                       <td>
                         {r.category}
-                        <small>{r.mandatory ? "Mandatory" : "Optional"}</small>
+                        <small>
+                          {r.mandatory
+                            ? "Mandatory"
+                            : r.obligation === "Mandatory"
+                              ? "Downgraded"
+                              : r.obligation || "Optional"}
+                          {r.weight ? " · " + r.weight + "%" : ""}
+                        </small>
                       </td>
                       <td>{r.owner}</td>
                       <td>{r.links.join(", ") || "—"}</td>
@@ -1555,13 +1818,25 @@ function App() {
                       links
                     </small>
                     <small>{e.text.slice(0, 140)}</small>
+                    <small>
+                      {e.provenance || "Local record"}{" "}
+                      {e.issued && " · Issued " + e.issued} ·{" "}
+                      {
+                        ops
+                          .flatMap((z) => z.rows)
+                          .filter(
+                            (r) => r.links.includes(e.id) && compliant(r, v),
+                          ).length
+                      }{" "}
+                      cleared uses
+                    </small>
                   </span>
                   {e.expiry && (
                     <Tag
                       c={
                         expired(e)
                           ? "red"
-                          : e.expiry <= day(30)
+                          : e.expiry <= day(db.reminder)
                             ? "orange"
                             : "green"
                       }
@@ -1599,6 +1874,7 @@ function App() {
                       return;
                     if (o.draft.length) o.previous = structuredClone(o.draft);
                     o.draft = generate(o, v);
+                    o.proposalVersion = (o.proposalVersion || 0) + 1;
                     if (!o.record) o.stage = "Drafting";
                     save("Generated proposal");
                   }}
@@ -1621,6 +1897,7 @@ function App() {
                       confirm("Restore previous text and reopen approvals?")
                     ) {
                       [o.previous, o.draft] = [o.draft, o.previous];
+                      o.proposalVersion = (o.proposalVersion || 0) + 1;
                       invalidate(o);
                       save("Restored previous draft");
                     }
@@ -1650,7 +1927,9 @@ function App() {
                         "I reviewed all sections and verified their claims against the cited evidence.",
                       )
                     ) {
-                      o.draft.forEach((s) => (s.ok = true));
+                      o.draft.forEach((s) =>
+                        approve(s, "All claims reviewed against evidence"),
+                      );
                       save("Approved all proposal sections");
                     }
                   }}
@@ -1695,7 +1974,9 @@ function App() {
                   {t.title}
                   <small>
                     {t.priority} · {t.owner} · {t.due} · {t.requirement} ·{" "}
-                    {t.section}
+                    {t.section} · {t.history?.length || 0} updates{" "}
+                    {t.previousRequirement &&
+                      " · Retired link " + t.previousRequirement}
                   </small>
                 </span>
                 <Tag>{t.status}</Tag>
@@ -1812,15 +2093,25 @@ function App() {
       case "impact":
         return <Impact {...{ ops, v, all, missing }} />;
       case "audit":
+        return <Audit db={db} save={save} />;
+      case "admin":
         return (
-          <Box>
-            <header>
-              {search}
-              <span>{log.length} local events</span>
-            </header>
-            {events(log.filter((l) => match(q, ...Object.values(l))))}
-          </Box>
+          <Admin
+            db={db}
+            save={save}
+            go={go}
+            reset={() => {
+              if (
+                confirm("Erase all local work and restore synthetic examples?")
+              ) {
+                localStorage.removeItem(key);
+                location.assign("/app");
+              }
+            }}
+          />
         );
+      case "pitchdeck":
+        return <Pitch />;
       default:
         return (
           <Info
@@ -1856,12 +2147,21 @@ function App() {
       <p>No open issues.</p>
     );
   }
+  if (page === "home") return <Landing />;
   return (
     <>
-      <div className={"shell " + (menu ? "show" : "")}>
+      <div
+        className={
+          "shell " + (menu ? "show" : "") + (collapsed ? " collapsed" : "")
+        }
+      >
         {menu && <div className="shade" onClick={() => toggle(false)} />}
         <aside>
-          <button className="brand plain" onClick={() => go("app")}>
+          <button
+            className="brand plain"
+            onClick={() => go("app")}
+            aria-label="Command Centre home"
+          >
             <img src="/mark.svg" />
             BidForge <em>AI</em>
           </button>
@@ -1876,12 +2176,14 @@ function App() {
                         {
                           0: "Workspace",
                           5: "Bid management",
-                          10: "Insights & tools",
+                          10: "Governance & insights",
                         }[i]
                       }
                     </h4>
                   )}
                   <button
+                    title={name}
+                    aria-label={name}
                     className={page === p ? "selected" : ""}
                     onClick={() => go(p)}
                   >
@@ -1906,6 +2208,13 @@ function App() {
         <main>
           <div className="top">
             <button
+              aria-label="Toggle sidebar"
+              className="collapse plain"
+              onClick={() => collapse(!collapsed)}
+            >
+              <PanelLeft />
+            </button>
+            <button
               aria-label="Menu"
               className="mobile plain"
               onClick={() => toggle(true)}
@@ -1922,6 +2231,9 @@ function App() {
               <span>Search workspace…</span>
               <kbd>Ctrl K</kbd>
             </button>
+            <a className="siteLink" href="/">
+              Overview
+            </a>
             <Tag c="blue">Demo workspace</Tag>
             <button
               className="plain bell"
@@ -2179,6 +2491,7 @@ function Draft({ s, i, v, o, save }) {
         onChange={(e) => {
           e.target.dataset.edited = "yes";
           s.text = e.target.value;
+          s.version++;
           s.ok = false;
           if (o.stage === "Ready") o.stage = "Review";
           save();
@@ -2190,6 +2503,12 @@ function Draft({ s, i, v, o, save }) {
           }
         }}
       />
+      {s.ok && s.approval && (
+        <p>
+          Approved by {s.approval.reviewer} · v{s.approval.version} ·{" "}
+          {s.approval.at}
+        </p>
+      )}
       {!ok && <p>Replace [Input needed] and include valid linked citations.</p>}
       {v
         .filter((e) => s.text.includes("[" + e.id + "]"))
@@ -2201,7 +2520,7 @@ function Draft({ s, i, v, o, save }) {
       <button
         disabled={!ok || s.ok}
         onClick={() => {
-          s.ok = true;
+          approve(s, "Individual section review");
           save("Approved " + sections[i]);
         }}
       >
@@ -2312,7 +2631,7 @@ function Decision({ o, v, save, exportBtn }) {
   );
 }
 function Impact({ ops, v, all, missing }) {
-  let [values, set] = state([40, 22, 60, 4, "USD"]),
+  let [values, set] = state([40, 16, 60, 4, "USD"]),
     [m, a, c, n, u] = values,
     s = m - a;
   return (
@@ -2356,6 +2675,13 @@ function Impact({ ops, v, all, missing }) {
           Use nonnegative numbers, whole proposal counts and a currency code.
         </p>
       )}
+      <p>
+        Pilot targets only · Initial review from 8 to 1 hour including
+        verification, first draft from 40 to 16 person-hours.
+      </p>
+      <a className="pad" href="/pitchdeck">
+        Explore financial projections →
+      </a>
       <h3 className="pad">Observed workspace</h3>
       <p>
         {all.filter((r) => compliant(r, v)).length}/{all.length} mandatory
@@ -2398,8 +2724,51 @@ class Boundary extends React.Component {
     );
   }
 }
-createRoot(document.getElementById("root")).render(
-  <Boundary>
-    <App />
-  </Boundary>,
-);
+const root = createRoot(document.getElementById("root"));
+async function boot() {
+  try {
+    saved = await loadWorkspace(localStorage);
+    if (location.pathname === "/demo-user") {
+      const data = JSON.parse(saved),
+        demo = data.ops.find((x) => x.fixture);
+      if (demo) {
+        data.current = demo.id;
+        saved = commit(localStorage, saved, data);
+      }
+    }
+    root.render(
+      <Boundary>
+        <App />
+      </Boundary>,
+    );
+  } catch {
+    root.render(
+      <article>
+        <h1>Workspace recovery</h1>
+        <p>
+          Browser storage is full, disabled or incompatible. Existing data has
+          not been overwritten. Check site storage permissions or download your
+          records before resetting.
+        </p>
+        <button
+          onClick={() =>
+            download("workspace.txt", localStorage.getItem(key) || "")
+          }
+        >
+          Download local copy
+        </button>
+        <button
+          onClick={() => {
+            if (confirm("Erase local records and load synthetic data?")) {
+              localStorage.removeItem(key);
+              location.reload();
+            }
+          }}
+        >
+          Reset workspace
+        </button>
+      </article>,
+    );
+  }
+}
+boot();

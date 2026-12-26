@@ -11,102 +11,89 @@ import {
 } from "lucide-react";
 import original from "./public/original.txt?raw";
 import short from "./public/short.txt?raw";
+import promptV2 from "./public/v2.txt?raw";
+import results from "./verification.json";
+import { Trust } from "./Governance";
 export const claims = [
   [
-    "Document ingestion",
+    "Document intelligence",
     "documents",
-    "Turn a brief into reviewable records",
-    "Download Sample RFP. In a new opportunity choose Import or paste, select the TXT and Extract requirements.",
-    "Nine rows appear.",
-    "Text only, no OCR.",
-  ],
-  [
-    "Source traceability",
-    "compliance",
-    "Verify machine suggestions",
-    "Open §5 in the climate matrix.",
-    "The exact quote and line appear above editable fields.",
-    "Line breaks follow extracted text.",
+    "Trace obligations to exact sources",
+    "Download Sample RFP. Create a new opportunity, import the TXT, extract, and open §5.",
+    "Nine rows appear with the original clause and line.",
+    "English text only. No OCR.",
   ],
   [
     "Persistent compliance",
     "compliance",
-    "Track responsibility",
-    "Open §1, change Owner to Sam, save and reload.",
-    "Sam remains assigned.",
-    "Local to this browser.",
+    "Keep ownership separate from source wording",
+    "Open §1, change owner to Sam, save and reload.",
+    "Sam persists. The original quotation stays intact.",
+    "Browser-local.",
   ],
   [
-    "Ranked evidence",
+    "Evidence retrieval and repair",
     "compliance",
-    "Reuse records",
-    "Open §1. Inspect matches, uncheck Company registration, select Pending review and save.",
-    "Registration ranks first. The row now lacks evidence.",
-    "Token overlap cannot prove eligibility.",
+    "Replace stale proof",
+    "Inspect ISO 27001 in Evidence Vault. Open §5, inspect matches and choose Add proof. Load the synthetic renewal and verify.",
+    "A new link clears §5, readiness recalculates and approvals reopen.",
+    "Text similarity alone cannot establish compliance.",
   ],
   [
-    "Expiry detection",
-    "vault",
-    "Catch stale credentials",
-    "Open ISO 27001, change expiry to a future date and save. Open Compliance.",
-    "The expired badge disappears and §5 requires review.",
-    "Dates use UTC.",
-  ],
-  [
-    "Cited proposal drafts",
+    "Cited proposals",
     "studio",
-    "Reduce unsupported assertions",
-    "Regenerate and confirm. Open Executive summary.",
-    "Registration cites E-001. Missing evidence gets an input marker.",
-    "Extractive templates, no external LLM.",
+    "Find unsupported answers",
+    "Regenerate the flagship response and open Executive summary.",
+    "Eleven editable sections include [E-001] and [Input needed] for gaps.",
+    "Local extractive templates.",
   ],
   [
-    "Bid scoring",
+    "Eligibility gates",
     "decision",
-    "Avoid optimistic bids",
-    "Set the first score to 0, then set the first weight to 0.",
-    "Points fall, then saving becomes unavailable.",
-    "Scores are human estimates.",
+    "Avoid optimistic recommendations",
+    "Change a score, then set the first weight to zero. In Compliance mark §1 Pending review and eligibility Failed. Return to Bid Decision.",
+    "Contributions update. Invalid totals disable saving. Failed eligibility forces No Bid.",
+    "Human estimates only.",
   ],
   [
-    "Readiness gates",
+    "Team review",
+    "tasks",
+    "Track changes to reviewed work",
+    "Edit the Form A task, reassign it and add a comment. Open Proposal Studio and edit the approved Technical approach.",
+    "Task history survives reload. Section approval clears.",
+    "Local simulation.",
+  ],
+  [
+    "Submission readiness",
     "submission",
-    "Prevent premature submission",
-    "Toggle Pricing and signatures verified.",
-    "Score changes. Mark ready stays disabled while §9 is missing.",
-    "External submission is recorded manually.",
+    "Prevent premature release",
+    "Toggle Pricing and signatures verified while §9 has no proof.",
+    "The score changes and Mark ready stays disabled.",
+    "External action is recorded manually.",
   ],
   [
-    "Human review",
-    "studio",
-    "Recheck changed copy",
-    "Open Technical approach, approve if needed, then type a space in the text and reload.",
-    "Approval is cleared and the edit persists.",
-    "No role enforcement.",
-  ],
-  [
-    "Matrix export",
-    "compliance",
-    "Share the review",
-    "Click Matrix CSV. Inspect the downloaded file.",
-    "The file includes requirement IDs, quotes and current evidence links.",
-    "CSV only for the matrix.",
-  ],
-  [
-    "Audit history",
-    "audit",
-    "Trace review actions",
-    "Export Matrix CSV from Compliance, return here, search Exported and refresh.",
-    "A timestamped export event persists.",
-    "Editable browser storage.",
-  ],
-  [
-    "Amendment comparison",
+    "Amendment review",
     "documents",
-    "Catch scope changes",
-    "Expand the source, choose Compare amendment, append a new line “Must submit insurance.” and extract. Confirm, then return to Documents.",
-    "The new clause appears and a review is required.",
-    "Sentence comparison, no semantic interpretation.",
+    "Catch new terms",
+    "Expand the source. Compare amendment, append a new line “Must submit insurance.” Extract, review and apply. Return to Documents.",
+    "New requirement appears. Original source is retained and reconciliation is required.",
+    "Clause comparison, no semantic inference.",
+  ],
+  [
+    "Admin and audit",
+    "demo-admin",
+    "Trace configuration changes",
+    "Change reminder days to 14. Inspect the Configuration event in Audit Trail and open Security controls.",
+    "The event records both values and time. Control details show scoped results.",
+    "No real admin privileges.",
+  ],
+  [
+    "Reporting and impact",
+    "impact",
+    "Check projected savings and outputs",
+    "Change monthly volume. Edit standard price in Pitch deck, then export Matrix CSV from Compliance.",
+    "Both projections change. CSV includes IDs, original excerpts and proof links.",
+    "Illustrative projections only.",
   ],
 ];
 const links = [
@@ -127,36 +114,36 @@ const links = [
 ];
 const slides = [
   [
-    "BidForge AI",
-    "Better Decisions. Stronger Proposals. Confident Submissions.",
+    "One missing form can cost the bid",
+    "BidForge AI traces every technology requirement back to its source and shows exactly what still blocks submission.",
   ],
   [
-    "A strong bid can still be disqualified",
-    "Meridian has relevant technical experience. One expired certificate and a missing signed form put the entire climate proposal at risk.",
+    "Technology procurement, starting in Dhaka",
+    "Follow a cloud modernisation tender from infrastructure requirements to an expired ISO certificate and a missing declaration.",
   ],
   [
-    "From clause to proof",
-    "Import the brief. Review each exact source excerpt, compare ranked records and assign an owner to every gap.",
+    "From intake to sign-off",
+    "Upload the brief, assign owners, match evidence, review the decision and verify the submission package.",
   ],
   [
-    "From proof to proposal",
-    "Draft with linked records. A reviewer checks each citation. Changes reopen approvals before the package can pass.",
+    "Proof travels with the draft",
+    "Compare each excerpt with a linked record. Unsupported answers stay visible until a reviewer supplies proof.",
   ],
   [
-    "A decision you can explain",
-    "Six weighted criteria inform the bid. Mandatory failures override the score. Readiness separately checks evidence, approvals and attachments.",
+    "A high score cannot waive eligibility",
+    "Weighted criteria inform the bid. Independent compliance gates protect the submission.",
   ],
   [
-    "Who would pay?",
-    "Start with small procurement teams, NGOs and universities. Test individual workspaces, team subscriptions and private enterprise deployments. These are proposed models.",
+    "Five bounded specialists",
+    "Local rules extract clauses, rank evidence, evaluate gates, assemble drafts and coordinate reviews. Only a person can approve.",
   ],
   [
-    "Measure the opportunity",
-    "Compare preparation hours and labour costs in Business Impact. Validate assumptions in a pilot by tracking editing time and missed requirements.",
+    "A reviewable decision trail",
+    "Source versions, citations and timestamped events stay in this browser. The synthetic demo has no remote model or secure tenant isolation.",
   ],
   [
-    "Try the climate bid",
-    "Start the guided demo in Command Centre. Replace the certificate, link Form A, regenerate the response and export a reviewable submission package.",
+    "A pilot for technology teams",
+    "Test review time, draft effort and missed obligations in Dhaka. Explore the proposed subscription model in the pitch deck.",
   ],
 ];
 export function Info({ page, go, db, reset }) {
@@ -171,8 +158,8 @@ export function Info({ page, go, db, reset }) {
       ).sort((a, b) => a - b),
     );
   }
-  const climate = db.ops.find((x) => x.title === sample.split("\n")[0]);
-  const featured = climate || db.ops[0];
+  const flagship = db.ops.find((x) => x.title === sample.split("\n")[0]);
+  const featured = flagship || db.ops[0];
   const result = featured && assess(featured, db.vault);
   const evidenceCount = featured?.rows.filter((r) =>
     compliant(r, db.vault),
@@ -188,6 +175,7 @@ export function Info({ page, go, db, reset }) {
     <section className={"pad info " + (deck ? "deck" : "")}>
       <div className="row resources">
         <BookOpen />
+        <a href="/">Home</a>
         <a href="https://github.com/amzayedabdullah/ZTL_A.-M.-Zayed-Abdullah">
           GitHub ↗
         </a>
@@ -207,8 +195,8 @@ export function Info({ page, go, db, reset }) {
             <div>
               <h2>Verify the workflow</h2>
               <p>
-                Test each claim on a fresh climate bid. Reset synthetic records
-                in Admin between checks if needed.
+                Test each claim on a fresh cloud bid. Reset synthetic records in
+                Admin between checks if needed.
               </p>
             </div>
             <div className="row">
@@ -217,7 +205,7 @@ export function Info({ page, go, db, reset }) {
                 {draw.length ? "Draw again" : "Draw 3 checks"}
               </button>
               {!!draw.length && (
-                <button onClick={() => setDraw([])}>All 12</button>
+                <button onClick={() => setDraw([])}>All 10</button>
               )}
             </div>
           </div>
@@ -227,20 +215,25 @@ export function Info({ page, go, db, reset }) {
                 (!draw.length || draw.includes(j)) && (
                   <details key={p + j}>
                     <summary>
-                      <i>{String(j + 1).padStart(2, "0")}</i>
+                      <i>F{String(j + 1).padStart(2, "0")}</i>
                       <span>
                         {name}
                         <small>{why}</small>
                       </span>
                     </summary>
-                    <span className="tag green">
-                      <CheckCircle2 /> Verified in Chrome
-                    </span>
+                    {results.claims.includes(j + 1) ? (
+                      <span className="tag green">
+                        <CheckCircle2 />
+                        Verified in Chrome
+                      </span>
+                    ) : (
+                      <span className="tag orange">Unverified</span>
+                    )}
                     <p>{steps}</p>
                     <b>Expected</b>
                     <p>{result}</p>
                     <p>Limit · {limit}</p>
-                    <button className="link" onClick={() => go(p, climate)}>
+                    <button className="link" onClick={() => go(p, flagship)}>
                       Open {p} <ArrowRight />
                     </button>
                   </details>
@@ -250,20 +243,29 @@ export function Info({ page, go, db, reset }) {
         </>
       ) : page === "prompt" ? (
         <>
+          <h2>V2 · Executed update</h2>
           <p>
-            The supplied execution prompt exceeds 25,000 characters. The
-            separate compact edition is for reference and was not the executed
-            prompt.
+            V2 was run on the existing application after the initial build.
+            Earlier prompt versions are archived separately.
           </p>
-          <div className="row">
-            <a href="/original.txt" download>
-              Original ({original.length})
+          <a href="/v2.txt" download>
+            Download V2 ({promptV2.length} characters)
+          </a>
+          <details>
+            <summary>Earlier versions</summary>
+            <a href="/consolidated.txt" download>
+              Consolidated reference edition
             </a>
-            <a href="/short.txt" download>
-              Compact ({short.length})
-            </a>
-          </div>
-          <pre>{original}</pre>
+            <div className="row">
+              <a href="/original.txt" download>
+                Original ({original.length})
+              </a>
+              <a href="/short.txt" download>
+                Compact ({short.length})
+              </a>
+            </div>
+          </details>
+          <pre>{promptV2}</pre>
         </>
       ) : deck ? (
         <>
@@ -349,6 +351,18 @@ export function Info({ page, go, db, reset }) {
             plain records through a shared workspace. No document API, remote
             model, backend database or secrets are required.
           </p>
+          <details>
+            <summary>Mermaid data flow · trust boundaries</summary>
+            <pre>{`flowchart LR
+  Host[Vercel static assets] --> UI
+  subgraph Browser
+    UI --> Services --> Parser --> Retrieval --> Specialists
+    Specialists --> Validation --> Rules --> Review[Human approval]
+    Review --> Storage[(Local workspace)] --> Audit
+  end
+  Untrusted[User documents] --> Parser
+  Review --> Export[User download]`}</pre>
+          </details>
           {[
             "PDF.js / DOCX XML worker / UTF-8 → source pages and lines",
             "English rules → requirement, modality, category and exact excerpt",
@@ -363,21 +377,8 @@ export function Info({ page, go, db, reset }) {
             </blockquote>
           ))}
         </>
-      ) : page === "admin" ? (
-        <>
-          <h2>Meridian Digital Solutions</h2>
-          <p>Local demo administrator · Alex Morgan · Synthetic workspace</p>
-          <p>
-            {db.ops.length} opportunities · {db.vault.length} evidence records ·{" "}
-            {db.log.length} events
-          </p>
-          <p>
-            Public user and administrator views share the current browser. There
-            is no authentication, permission enforcement or remote
-            collaboration.
-          </p>
-          {controls}
-        </>
+      ) : page === "security" || page === "trust" ? (
+        <Trust page={page} reset={reset} />
       ) : page === "documentation" ? (
         <>
           <h2>BidForge AI · Field guide</h2>
@@ -390,7 +391,7 @@ export function Info({ page, go, db, reset }) {
           <h3>90-second walkthrough</h3>
           <p>
             Open Command Centre and start the guided demo. Re-extract the
-            climate source. Inspect §5 and §9 in Compliance, then compare the
+            flagship source. Inspect §5 and §9 in Compliance, then compare the
             recommendation and blocking risks.
           </p>
           <p>
@@ -426,6 +427,21 @@ export function Info({ page, go, db, reset }) {
             Browser profiles and devices do not sync. No application-level
             encryption, authentication or immutable logs.
           </p>
+          <h3>Classification and provenance</h3>
+          <p>
+            Public · synthetic examples only. Internal · team notes.
+            Confidential · tender pricing. Restricted · identity and regulated
+            records. Keep the last three out of this public sandbox. The
+            workspace owner controls uploaded sources and local exports.
+            Document hashes, versions, clauses and reviewed links trace each
+            decision.
+          </p>
+          <p>
+            Vercel delivers static assets. There is no guaranteed hosting
+            region, retention policy or backup. Storage quotas vary. Regional
+            infrastructure, contractual residency and controlled recovery
+            require future production work. Clear downloaded exports separately.
+          </p>
           <h3>Implemented</h3>
           <p>
             English obligation patterns, token matching and extractive templates
@@ -446,15 +462,7 @@ export function Info({ page, go, db, reset }) {
             records a human action only. Check legal, time zone and financial
             terms independently.
           </p>
-          <h3>Verification · 26 December 2026</h3>
-          <p>
-            18 domain tests passed. Chrome exercised text-only rendering of
-            script-like input, rejection of empty, oversized, malformed and
-            unsupported files, approval invalidation and submission gates. npm
-            audit reported zero known vulnerabilities. HTTPS checks returned
-            CSP, HSTS, nosniff, no-referrer and Permissions-Policy headers.
-            These are scoped engineering checks.
-          </p>
+          <a href="/security">Inspect the security verification inventory →</a>
           <h3>Limitations and roadmap</h3>
           <p>
             No OCR, malware scanning, certification, penetration test or

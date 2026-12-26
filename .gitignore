@@ -1,6 +1,6 @@
 node_modules
 dist
-.vercel
+!.env.example
 .env*
 test-results
 playwright-report
@@ -8,3 +8,4 @@ playwright-report
 *.png
 
 .vercel
+!.env.example

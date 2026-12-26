@@ -1,0 +1,20 @@
+{
+  "audit": "Verified · npm audit reported zero known vulnerabilities on 26 December 2026.",
+  "files": "Verified locally · Chrome exercised PDF, DOCX, TXT and five rejection cases.",
+  "scripts": "Verified locally · Script-like text rendered safely. Deterministic instruction handling tested.",
+  "gates": "Verified locally · 18 domain tests and Chrome submission checks passed.",
+  "headers": "Verified on the previous release. Confirm against the current response.",
+  "secrets": "Targeted local bundle check found no matching patterns.",
+  "claims": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ]
+}

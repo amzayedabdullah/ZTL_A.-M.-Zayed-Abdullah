@@ -42,7 +42,7 @@ export async function read(file) {
             worker.onerror = () => reject(Error("Archive failed"));
             worker.postMessage(bytes);
           });
-          if (!xml || /<!DOCTYPE/i.test(xml))
+          if (!xml || /<!DOCTYPE|<!ENTITY/i.test(xml))
             throw Error("Invalid or oversized DOCX.");
           let d = new DOMParser().parseFromString(xml, "application/xml");
           if (d.querySelector("parsererror"))
@@ -63,6 +63,8 @@ export async function read(file) {
         });
         let doc = await task.promise,
           parts = [];
+        if ((await doc.getMetadata()).info.EncryptFilterName)
+          throw Error("Encrypted PDFs are unsupported.");
         if (doc.numPages > 100) throw Error("Maximum 100 pages.");
         for (let i = 1; i <= doc.numPages; i++) {
           let p = await doc.getPage(i),

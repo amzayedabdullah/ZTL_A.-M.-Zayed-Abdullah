@@ -37,6 +37,10 @@ const button = (name) =>
       .first()
       .waitFor();
 try {
+  await p.goto(base + "/");
+  await p.locator(".landing").waitFor();
+  await p.getByText("Start guided demo").click();
+  await contains("Guided demo");
   await route("app");
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: "desktop.png" });
@@ -44,11 +48,20 @@ try {
   await p.screenshot({ path: "spotlight.png" });
   await p.setViewportSize({ width: 1440, height: 960 });
   await button("Next bid");
-  await contains("University Research Innovation Grant");
+  await contains("Applied AI and Digital Infrastructure Research Grant");
   await button("Previous bid");
   await contains("Replace expired evidence");
   await button("Start guided demo");
   await contains("Guided demo");
+  await route("tasks");
+  await p.locator("button.line").first().click();
+  await fill("owner", "Sam");
+  await fill("comments", "Check signed form");
+  await save();
+  await p.reload();
+  await p.locator("button.line").first().click();
+  await p.locator("dialog summary").click();
+  await contains("Check signed form");
   await route("compliance");
   await row("§1");
   await fill("owner", "Sam");
@@ -85,6 +98,19 @@ try {
   await p.locator("input").first().fill("0");
   await p.locator("input").nth(1).fill("0");
   assert(await p.getByText("Save assessment").isDisabled());
+  await route("compliance");
+  await row("§1");
+  await field("gate").selectOption("Failed");
+  await field("review").selectOption("Pending review");
+  await save();
+  await route("decision");
+  await contains("No Bid");
+  await route("compliance");
+  await row("§1");
+  await field("gate").selectOption("Confirmed");
+  await field("review").selectOption("Compliant");
+  await fill("notes", "Rechecked synthetic registration");
+  await save();
   await route("studio");
   await button("Regenerate proposal");
   await p.locator("summary").first().click();
@@ -132,9 +158,12 @@ try {
   await button("Compare amendment");
   await fill("text", sample + "\nMust submit insurance.");
   await button("Extract requirements");
+  await button("Apply amendment");
   await contains("Must submit insurance.");
   await route("documents");
   await contains("Changes requiring review");
+  await p.locator("summary").first().click();
+  await contains("Original v1");
   console.log("Full clearance, recording and amendment OK");
   await route("opportunities");
   await button("New opportunity");
@@ -235,12 +264,41 @@ try {
   await route("features");
   await button("Draw 3 checks");
   assert.equal(await p.locator(".claims details").count(), 3);
-  await button("All 12");
-  assert.equal(await p.locator(".claims details").count(), 12);
+  await button("All 10");
+  assert.equal(await p.locator(".claims details").count(), 10);
   await p.setViewportSize({ width: 1366, height: 900 });
   await p.screenshot({ path: "checks.png" });
   await route("pitchdeck");
   await p.screenshot({ path: "deck.png" });
+  await contains("$100,000,000");
+  await p.getByLabel("Standard price").fill("2500");
+  await contains("$102,500,000");
+  await route("impact");
+  await p.getByLabel("Proposals per month").fill("8");
+  await contains("$11.52K");
+  await route("demo-admin");
+  await fill("days", "14");
+  await button("Save reminder");
+  await route("audit");
+  await contains("Reminder days · 30 → 14");
+  await button("Run Evaluations");
+  await contains("Unexecuted 0");
+  await p.locator("summary").first().click();
+  console.log(
+    "Evaluation failures",
+    await p.locator("tbody tr").filter({ hasText: "Failed" }).allInnerTexts(),
+  );
+  await contains("Passed 28");
+  let logDownload = p.waitForEvent("download");
+  await button("Audit CSV");
+  assert(
+    fs
+      .readFileSync(await (await logDownload).path(), "utf8")
+      .includes("Reminder days"),
+  );
+  await route("security");
+  await contains("BF-01");
+  await route("presentation");
   for (let i = 1; i < 8; i++) await button("Next slide");
   await button("Open workspace");
   await contains("Command Centre");

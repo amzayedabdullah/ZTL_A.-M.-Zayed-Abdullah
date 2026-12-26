@@ -134,7 +134,9 @@ export function Focus({ items, x, v, go, choose, date, money }) {
         </div>
         <h2>{x.title}</h2>
         <div className="facts">
-          <span>{x.type}</span>
+          <span>
+            {x.type} · {x.issuer}
+          </span>
           <span>
             {money(x.value, x.currency)} {x.currency}
           </span>
@@ -147,6 +149,7 @@ export function Focus({ items, x, v, go, choose, date, money }) {
           <button onClick={() => go("compliance", x)}>
             Review requirements <ArrowRight />
           </button>
+          <button onClick={() => go("studio", x)}>Open proposal</button>
           <button className="transparent" onClick={() => go("risks", x)}>
             {blocks
               ? blocks + " blocker" + (blocks === 1 ? "" : "s")

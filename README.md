@@ -1,8 +1,8 @@
 # BidForge AI
 
-**Better Decisions. Stronger Proposals. Confident Submissions.**
+**Evidence-backed proposals. Confident submissions.**
 
-[Open the workspace](https://bidforge-ztl.vercel.app/) · [Run twelve feature checks](https://bidforge-ztl.vercel.app/features) · [Read the field guide](https://bidforge-ztl.vercel.app/documentation) · [Verification report](VERIFICATION.md)
+[Open the workspace](https://bidforge-ztl.vercel.app/app) · [Run ten feature checks](https://bidforge-ztl.vercel.app/features) · [Read the field guide](https://bidforge-ztl.vercel.app/documentation) · [Verification report](VERIFICATION.md)
 
 A missed clause or expired certificate can disqualify a technically capable applicant. BidForge helps SMEs, universities, NGOs and procurement teams trace source requirements to evidence, prepare cited responses, review decisions and record external submissions. The demo uses fictional Meridian Digital Solutions records and browser-local processing.
 
@@ -10,13 +10,13 @@ A missed clause or expired certificate can disqualify a technically capable appl
 
 Use the arrows in **Bid spotlight** to compare active bids. The dial opens the submission checklist and the recommendation opens the scoring model. **Next actions** belongs to the selected bid. The cards above it describe the active portfolio.
 
-1. **0–15 s** Start the guided demo. Expand Climate Programme.txt and re-extract its nine requirements.
+1. **0–15 s** Start the guided demo. Expand Cloud Programme.txt and re-extract its nine requirements.
 2. **15–30 s** Open §5 and §9 in Compliance. Inspect their exact excerpts. Compare the conditional bid recommendation with the hard submission blockers.
 3. **30–55 s** In Evidence Vault, edit ISO 27001, add synthetic renewal text and a future expiry. Add a record called Form A with the text “Signed declaration Form A received.”
 4. **55–70 s** In Compliance, confirm §5 eligibility and select Compliant. Link the new record to §9 and select Compliant.
 5. **70–90 s** Regenerate in Proposal Studio, inspect the citations and approve after review. Complete the submission checklist, mark ready and download Matrix CSV or use Print / PDF. Record only a real external submission or an explicitly synthetic test. Admin resets the local demo.
 
-For a shorter demonstration, use **Next actions** on the climate bid. Open the expired certificate, choose **Add proof and review this clause**, load the synthetic renewal, verify the excerpt and confirm. Repeat for the missing signed form. Prior records stay in the vault. The new links clear the two requirements and reopen draft approvals. Readiness changes from 62% to 70% before further review.
+For a shorter demonstration, use **Next actions** on the cloud bid. Open the expired certificate, choose **Add proof and review this clause**, load the synthetic renewal, verify the excerpt and confirm. Repeat for the missing signed form. Prior records stay in the vault. The new links clear the two requirements and reopen draft approvals. Readiness changes from 62% to 70% before further review.
 
 The [feature page](https://bidforge-ztl.vercel.app/features) selects three distinct checks for practice. Expand any claim to inspect its input, verification instructions, expected outcome and limitations. The [pitch deck](https://bidforge-ztl.vercel.app/pitchdeck) pairs the workflow narrative with figures from the current local demo.
 
@@ -70,4 +70,6 @@ Build with `npm run build` and serve `dist` on HTTPS with an index fallback for 
 
 Use synthetic information only. Public demo routes share one browser profile. Local storage is quota-limited, mutable and unencrypted by the app. Use one tab. Reset from Admin to remove local records and logs. No secure role separation, malware scanning, portal integration or real-time collaboration. Verify source completeness, evidence truth and authority manually. Commercial pilots would need tenant isolation, identity, versioned evidence, regional retention, independent security review and controlled model access.
 
-The [prompt page](https://bidforge-ztl.vercel.app/prompt) distinguishes the supplied original from a shortened reference edition. No competition entry was submitted by the application.
+The [prompt page](https://bidforge-ztl.vercel.app/prompt) publishes the V2 execution text and archives earlier editions. No competition entry was submitted by the application.
+
+See [architecture](ARCHITECTURE.md), [security](SECURITY.md), [threat model](THREAT_MODEL.md), [data governance](DATA_GOVERNANCE.md), [AI engineering](AI_ENGINEERING.md), [tests](TESTING.md) and [deployment](DEPLOYMENT.md). The [pitch deck](https://bidforge-ztl.vercel.app/pitchdeck) presents hypothetical commercial projections. The [presentation](https://bidforge-ztl.vercel.app/presentation) uses workspace records.
