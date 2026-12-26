@@ -1,4 +1,14 @@
 import React, { useState } from "react";
+import { Contours, Dial } from "./Focus";
+import { assess, bid, compliant, sample } from "./engine";
+import {
+  Shuffle,
+  ArrowRight,
+  CheckCircle2,
+  ArrowLeft,
+  BookOpen,
+  Presentation,
+} from "lucide-react";
 import original from "./public/original.txt?raw";
 import short from "./public/short.txt?raw";
 export const claims = [
@@ -151,6 +161,23 @@ const slides = [
 ];
 export function Info({ page, go, db, reset }) {
   let [i, set] = useState(0);
+  const [draw, setDraw] = useState([]);
+  function drawChecks() {
+    const pool = claims.map((_, i) => i);
+    setDraw(
+      Array.from(
+        { length: 3 },
+        () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0],
+      ).sort((a, b) => a - b),
+    );
+  }
+  const climate = db.ops.find((x) => x.title === sample.split("\n")[0]);
+  const featured = climate || db.ops[0];
+  const result = featured && assess(featured, db.vault);
+  const evidenceCount = featured?.rows.filter((r) =>
+    compliant(r, db.vault),
+  ).length;
+  const deck = ["presentation", "pitchdeck"].includes(page);
   const controls = (
     <div className="row">
       <button onClick={reset}>Reset synthetic demo</button>
@@ -158,38 +185,68 @@ export function Info({ page, go, db, reset }) {
     </div>
   );
   return (
-    <section className="pad info">
-      <div className="row">
+    <section className={"pad info " + (deck ? "deck" : "")}>
+      <div className="row resources">
+        <BookOpen />
         <a href="https://github.com/amzayedabdullah/ZTL_A.-M.-Zayed-Abdullah">
           GitHub ↗
         </a>
         {links.map((p) => (
-          <a href={"/" + p} key={p}>
-            /{p}
+          <a
+            href={"/" + p}
+            key={p}
+            aria-current={p === page ? "page" : undefined}
+          >
+            {p.replace("-", " ").replace(/^./, (s) => s.toUpperCase())}
           </a>
         ))}
       </div>
       {page === "features" ? (
         <>
-          <p>
-            12 workflow checks · Run each check independently in the synthetic
-            climate opportunity. Reset in Admin between checks if needed.
-            Verification scope is listed in the repository test report.
-          </p>
-          {claims.map(([name, p, why, steps, result, limit], j) => (
-            <details key={p + j}>
-              <summary>
-                {String(j + 1).padStart(2, "0")} · {name}
-              </summary>
-              <h3>{why}</h3>
-              <span className="tag green">Verified · Chrome workflow test</span>
-              <p>{steps}</p>
-              <b>Expected</b>
-              <p>{result}</p>
-              <p>Limit · {limit}</p>
-              <a href={"/" + p}>Open /{p} →</a>
-            </details>
-          ))}
+          <div className="verify">
+            <div>
+              <h2>Verify the workflow</h2>
+              <p>
+                Test each claim on a fresh climate bid. Reset synthetic records
+                in Admin between checks if needed.
+              </p>
+            </div>
+            <div className="row">
+              <button className="primary" onClick={drawChecks}>
+                <Shuffle />
+                {draw.length ? "Draw again" : "Draw 3 checks"}
+              </button>
+              {!!draw.length && (
+                <button onClick={() => setDraw([])}>All 12</button>
+              )}
+            </div>
+          </div>
+          <div className="claims">
+            {claims.map(
+              ([name, p, why, steps, result, limit], j) =>
+                (!draw.length || draw.includes(j)) && (
+                  <details key={p + j}>
+                    <summary>
+                      <i>{String(j + 1).padStart(2, "0")}</i>
+                      <span>
+                        {name}
+                        <small>{why}</small>
+                      </span>
+                    </summary>
+                    <span className="tag green">
+                      <CheckCircle2 /> Verified in Chrome
+                    </span>
+                    <p>{steps}</p>
+                    <b>Expected</b>
+                    <p>{result}</p>
+                    <p>Limit · {limit}</p>
+                    <button className="link" onClick={() => go(p, climate)}>
+                      Open {p} <ArrowRight />
+                    </button>
+                  </details>
+                ),
+            )}
+          </div>
         </>
       ) : page === "prompt" ? (
         <>
@@ -208,22 +265,79 @@ export function Info({ page, go, db, reset }) {
           </div>
           <pre>{original}</pre>
         </>
-      ) : ["presentation", "pitchdeck"].includes(page) ? (
+      ) : deck ? (
         <>
           <div className="slide">
-            {i + 1} / {slides.length}
-            <h2>{slides[i][0]}</h2>
-            <p>{slides[i][1]}</p>
+            <Contours />
+            <div className="talk">
+              <div className="focuslabel">
+                <Presentation />
+                BidForge AI · {String(i + 1).padStart(2, "0")} / 08
+              </div>
+              <h2>{slides[i][0]}</h2>
+              <p>{slides[i][1]}</p>
+            </div>
+            {featured && (
+              <div className="proof">
+                <div className="focuslabel">Workspace example</div>
+                <h3>{featured.title}</h3>
+                {i === 0 || i === 7 ? (
+                  <Dial score={result.score} />
+                ) : (
+                  <strong>
+                    {
+                      [
+                        null,
+                        result.issues.filter((x) => x.level === "Critical")
+                          .length,
+                        evidenceCount + " / " + featured.rows.length,
+                        result.approved + " / 11",
+                        bid(featured).total,
+                        db.ops.length,
+                        featured.rows.length,
+                      ][i]
+                    }
+                  </strong>
+                )}
+                <span>
+                  {
+                    [
+                      "Submission review",
+                      "Open blockers",
+                      "Requirements cleared",
+                      "Sections approved",
+                      "Bid score · " + bid(featured).label,
+                      "Opportunities in the demo",
+                      "Requirements to review",
+                      "Submission review",
+                    ][i]
+                  }
+                </span>
+              </div>
+            )}
           </div>
-          <div className="row">
+          <div className="row slideNav">
             <button disabled={!i} onClick={() => set(i - 1)}>
-              Previous
+              <ArrowLeft /> Previous
             </button>
+            <div className="steps">
+              {slides.map(([title], j) => (
+                <button
+                  key={title}
+                  onClick={() => set(j)}
+                  aria-label={title}
+                  aria-current={i === j ? "step" : undefined}
+                >
+                  {j + 1}
+                </button>
+              ))}
+            </div>
             <button
               className="primary"
               onClick={() => (i === slides.length - 1 ? go("app") : set(i + 1))}
             >
               {i === slides.length - 1 ? "Open workspace" : "Next slide"}
+              <ArrowRight />
             </button>
           </div>
         </>

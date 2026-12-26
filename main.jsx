@@ -74,7 +74,9 @@ import {
   seed,
   csv,
 } from "./engine";
-import { Info, claims } from "./info";
+import { Info } from "./info";
+import { Focus, Actions } from "./Focus";
+import "./polish.css";
 const nav = {
   app: ["Command Centre", LayoutDashboard],
   opportunities: ["Opportunities", BriefcaseBusiness],
@@ -168,124 +170,6 @@ const flow = [
     "Confirm the package checklist and check readiness. Print the proposal or download the matrix.",
   ],
 ];
-function Mountain() {
-  return (
-    <svg
-      className="peak"
-      viewBox="0 0 680 210"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="sky" x2="0" y2="1">
-          <stop stopColor="#789bff" />
-          <stop offset="1" stopColor="#e6edff" />
-        </linearGradient>
-        <linearGradient id="fade">
-          <stop stopColor="white" stopOpacity="0" />
-          <stop offset=".55" stopColor="white" />
-        </linearGradient>
-        <mask id="mask">
-          <rect width="100%" height="100%" fill="url(#fade)" />
-        </mask>
-      </defs>
-      <g mask="url(#mask)">
-        {[36, 58, 82, 110].map((r) => (
-          <circle
-            key={r}
-            cx="460"
-            cy="65"
-            r={r}
-            fill="none"
-            stroke="#7094ff"
-            opacity=".19"
-            strokeDasharray="3 4"
-          />
-        ))}
-        <path
-          fill="#d5e1ff"
-          d="M0 170L105 119 138 132 244 77 322 107 362 91 529 133 604 74 680 113V210H0Z"
-        />
-        <path
-          fill="#b9cfff"
-          d="M0 197L154 152 278 98 359 139 555 114 648 60 680 76V210H0Z"
-        />
-        <path
-          fill="url(#sky)"
-          d="M0 210L165 161 230 146 293 128 343 131 396 102 425 96 460 62 490 93 507 99 558 140 635 115 680 112V210Z"
-        />
-        <path
-          fill="#446df5"
-          d="M460 62L490 93 507 99 558 140 621 158 680 170V210H463L489 163 472 146 495 142 463 111 476 113Z"
-        />
-        <path
-          fill="#f5f8ff"
-          d="M460 62L425 96 396 102 343 131 429 109 442 93 435 116 452 98 451 111 463 88Z"
-        />
-        <path
-          fill="#6b90fc"
-          d="M460 62L463 111 495 142 472 146 489 163 463 210H371L430 172 455 141 444 144 460 110Z"
-        />
-        <path
-          fill="#89a9ff"
-          d="M0 210L200 176 341 131 424 151 493 194 680 200V210Z"
-        />
-        <path
-          fill="#527bf9"
-          d="M130 210L341 131 310 165 369 145 337 168 379 160 448 210Z"
-        />
-        <path
-          fill="#244fdb"
-          d="M373 210L501 163 549 158 644 112 680 117V210Z"
-        />
-        <path
-          fill="#153ab8"
-          d="M458 210L564 172 644 112 618 151 680 124V210Z"
-        />
-        {Array.from({ length: 25 }, (_, i) => (
-          <path
-            key={i}
-            fill="none"
-            stroke="white"
-            opacity=".36"
-            strokeWidth=".8"
-            d={
-              "M0 " +
-              (160 + i * 4) +
-              " Q160 " +
-              (180 + i * 4) +
-              " 300 " +
-              (136 + i * 3) +
-              " T500 " +
-              (157 + i * 3) +
-              " T710 " +
-              (100 + i * 5)
-            }
-          />
-        ))}
-        <path stroke="#203fae" strokeWidth="2" d="M460 65V18" />
-        <path
-          fill="#244eed"
-          d="M461 18q10-6 22-1t20-1l-5 11 5 8q-9 5-20 0t-22 1Z"
-        />
-        {[
-          [322, 55],
-          [348, 45],
-          [568, 70],
-        ].map(([x, y]) => (
-          <path
-            key={x}
-            transform={"translate(" + x + " " + y + ")"}
-            d="M-7-2Q-2-2 0 2Q3-2 8-3"
-            fill="none"
-            stroke="#5279e7"
-            strokeWidth="1.6"
-          />
-        ))}
-      </g>
-    </svg>
-  );
-}
 function Bar({ n }) {
   return (
     <div className="bar">
@@ -696,32 +580,32 @@ function App() {
     active.forEach(
       (x) => (totals[x.currency] = (totals[x.currency] || 0) + Number(x.value)),
     );
-    let attention = [
-      ...risks.filter((i) => i.title.startsWith("Expired")),
-      ...risks.filter((i) => i.title.startsWith("Missing evidence")),
-      ...risks.filter((i) => i.title.startsWith("Approve")),
-      ...risks.filter((i) => !i.r && !/Approve/.test(i.title)),
-    ];
+    const focus = active.find((x) => x.id === o?.id) || active[0];
+    const upcoming = active.filter((x) => Date.parse(x.deadline) > Date.now());
     return (
       <>
-        <div className="hero">
-          <Mountain />
+        <div className="heading dashhead">
           <div>
             <h1>Command Centre</h1>
-            <p>Track your pipeline, compliance and submission readiness.</p>
-            <div className="row">
-              <button
-                className="primary"
-                onClick={() => edit("New opportunity")}
-              >
-                <Plus />
-                New opportunity
-              </button>
-              <button onClick={() => guide(0)}>
-                <Play />
-                Start guided demo
-              </button>
-            </div>
+            <p>
+              Portfolio overview <span>·</span>{" "}
+              {new Date().toLocaleDateString("en-US", {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
+            </p>
+          </div>
+          <div className="row">
+            <button onClick={() => guide(0)}>
+              <Play />
+              Start guided demo
+            </button>
+            <button className="primary" onClick={() => edit("New opportunity")}>
+              <Plus />
+              New opportunity
+            </button>
           </div>
         </div>
         <div className="metrics">
@@ -762,9 +646,9 @@ function App() {
               active.filter(
                 (x) => due(x) <= 7 && Date.parse(x.deadline) > Date.now(),
               ).length,
-              active[0]
-                ? "Next · " + date(active[0].deadline)
-                : "No active bids",
+              upcoming[0]
+                ? "Next · " + date(upcoming[0].deadline)
+                : "No upcoming deadlines",
               "orange",
               "submission",
             ],
@@ -772,19 +656,42 @@ function App() {
             <button
               className="metric"
               key={label}
-              onClick={() => go(p, p === "submission" ? active[0] : undefined)}
+              onClick={() =>
+                go(
+                  p,
+                  p === "submission"
+                    ? upcoming[0] || focus
+                    : p === "compliance"
+                      ? active.find((x) =>
+                          x.rows.some((r) => missing.includes(r)),
+                        ) || focus
+                      : undefined,
+                )
+              }
             >
               <div className="row">
+                {label}
                 <i className={c}>
                   <Icon />
                 </i>
-                {label}
               </div>
               <strong>{n}</strong>
               <small>{sub}</small>
             </button>
           ))}
         </div>
+        <Focus
+          items={active}
+          x={focus}
+          v={v}
+          go={go}
+          choose={(x) => {
+            db.current = x.id;
+            save();
+          }}
+          date={date}
+          money={money}
+        />
         <div className="columns">
           <Box
             title="Opportunity pipeline"
@@ -792,38 +699,7 @@ function App() {
           >
             {pipeline(active.slice(0, 5), true)}
           </Box>
-          <Box
-            title="Needs attention"
-            action={
-              <Tag c="red">
-                {risks.filter((i) => i.level === "Critical").length} blockers
-              </Tag>
-            }
-          >
-            {attention.slice(0, 3).map((i, j) => {
-              let Icon = [ShieldAlert, FileWarning, CircleAlert][j];
-              return (
-                <button key={j} className="line" onClick={() => issue(i)}>
-                  <i className={j ? "orange" : "red"}>
-                    <Icon />
-                  </i>
-                  <span>
-                    {i.title.startsWith("Expired")
-                      ? "Expired certificate"
-                      : i.title.split(" · ")[0]}
-                    <small>{i.r?.text || i.x.title}</small>
-                  </span>
-                  <ChevronRight />
-                </button>
-              );
-            })}
-            {!attention.length && <p>No urgent alerts.</p>}
-            <footer>
-              <button className="link" onClick={() => edit("Notifications")}>
-                View all alerts <ArrowRight />
-              </button>
-            </footer>
-          </Box>
+          {focus && <Actions x={focus} v={v} issue={issue} go={go} />}
         </div>
         <div className="columns">
           <Box
@@ -978,6 +854,7 @@ function App() {
     const { kind: k, item: x = {} } = modal,
       opp = k.includes("opportunity"),
       req = k === "Review requirement",
+      repair = k === "Resolve requirement",
       evi = k.includes("evidence"),
       task = k.includes("task"),
       doc = k === "Import document" || k === "Compare amendment",
@@ -1028,6 +905,48 @@ function App() {
           { id: x.id || id(), name: d.name, text: d.text },
           x.id ? x : null,
         );
+      } else if (repair) {
+        if (!o.rows.includes(x) || x.gate === "Failed" || o.record)
+          return alert("Reopen the requirement and review its status.");
+        const old = v.filter((e) => x.links.includes(e.id) && expired(e));
+        const record = {
+          id: "E-" + id(),
+          name: d.name.trim(),
+          text: d.text.trim(),
+          category: d.category,
+          expiry: d.expiry,
+        };
+        if (
+          expired(record) ||
+          (old.length && !record.expiry) ||
+          !data.has("verified") ||
+          record.text.length > 150000
+        )
+          return alert(
+            "Check supporting text, expiry and reviewer confirmation.",
+          );
+        const prior = x.links.join(", ") || "none";
+        v.push(record);
+        x.links = [
+          ...x.links.filter((k) => v.some((e) => e.id === k && !expired(e))),
+          record.id,
+        ];
+        x.review = "Compliant";
+        if (x.category === "Eligibility") x.gate = "Confirmed";
+        x.notes =
+          (x.notes ? x.notes + "\n" : "") +
+          "Verified " +
+          record.id +
+          " · " +
+          day();
+        invalidate(o);
+        action =
+          x.id +
+          " cleared · " +
+          prior +
+          " → " +
+          x.links.join(", ") +
+          " · Approvals reopened";
       } else if (req) {
         d.links = data.getAll("links");
         d.mandatory = !!d.mandatory;
@@ -1156,7 +1075,7 @@ function App() {
             {!risks.length && <p>No alerts</p>}
           </>
         ) : (
-          <form onSubmit={form}>
+          <form key={k} onSubmit={form}>
             <div className="grid">
               {opp && (
                 <>
@@ -1263,6 +1182,7 @@ function App() {
                   {f("comments", "Review comments", "area")}
                 </>
               )}
+              {repair && <Repair x={x} o={o} v={v} fileInput={fileInput} />}
               {req && (
                 <>
                   <blockquote className="wide">
@@ -1271,6 +1191,17 @@ function App() {
                       {x.id} · {x.source} · {x.ref}
                     </small>
                   </blockquote>
+                  {!o.record && !valid(x, v) && x.gate !== "Failed" && (
+                    <button
+                      className="wide repairButton"
+                      type="button"
+                      onClick={() => edit("Resolve requirement", x)}
+                    >
+                      <Plus />
+                      Add proof and review this clause
+                      <ArrowRight />
+                    </button>
+                  )}
                   {f("text", "Requirement", "area", true)}
                   {sel("category", "Category", categories)}
                   {f("owner", "Owner", "text", true)}
@@ -1357,7 +1288,11 @@ function App() {
                 </button>
               )}
               <button disabled={busy} className="primary">
-                {doc ? "Extract requirements" : "Save changes"}
+                {repair
+                  ? "Verify and link proof"
+                  : doc
+                    ? "Extract requirements"
+                    : "Save changes"}
               </button>
             </footer>
           </form>
@@ -1524,7 +1459,7 @@ function App() {
               cleared · Select a requirement to verify the extracted text and
               link evidence.
             </p>
-            <div className="scroll">
+            <div className="scroll matrix">
               <table>
                 <thead>
                   <tr>
@@ -2002,6 +1937,21 @@ function App() {
               <section className="guide">
                 <header>
                   <b>Guided demo · {step + 1}/8</b>
+                  <div className="steps">
+                    {flow.map(([p], n) => (
+                      <button
+                        key={n}
+                        aria-label={
+                          "Jump to step " + (n + 1) + " · " + nav[p][0]
+                        }
+                        aria-current={n === step ? "step" : undefined}
+                        onClick={() => guide(n)}
+                        className={n <= step ? "done" : ""}
+                      >
+                        {n + 1}
+                      </button>
+                    ))}
+                  </div>
                   <button disabled={!step} onClick={() => guide(step - 1)}>
                     Back
                   </button>
@@ -2011,7 +1961,10 @@ function App() {
                   >
                     {step === 7 ? "Finish" : "Next"}
                   </button>
-                  <button onClick={() => tour(-1)}>
+                  <button
+                    aria-label="Exit guided demo"
+                    onClick={() => tour(-1)}
+                  >
                     <X />
                   </button>
                 </header>
@@ -2040,6 +1993,36 @@ function App() {
                   </select>
                 )}
               </div>
+            )}
+            {!global && o && (
+              <section className="tracker" aria-label="Bid progress">
+                {[
+                  ["documents", "Sources", o.docs.length],
+                  [
+                    "compliance",
+                    "Compliance",
+                    o.rows.filter((r) => compliant(r, v)).length +
+                      "/" +
+                      o.rows.length,
+                  ],
+                  ["decision", "Bid score", bid(o).total ?? "—"],
+                  ["studio", "Approved", a.approved + "/" + sections.length],
+                  ["submission", "Readiness", a.score + "%"],
+                ].map(([p, label, num]) => {
+                  let Icon = nav[p][1];
+                  return (
+                    <button
+                      key={p}
+                      aria-current={p === page ? "page" : undefined}
+                      onClick={() => go(p)}
+                    >
+                      <Icon />
+                      <span>{label}</span>
+                      <b>{num}</b>
+                    </button>
+                  );
+                })}
+              </section>
             )}
             {content()}
             <div className="end">
@@ -2089,6 +2072,96 @@ function App() {
   );
 }
 
+function Repair({ x, o, v, fileInput }) {
+  const old = v.filter((e) => x.links.includes(e.id) && expired(e));
+  const example =
+    o.title === sample.split("\n")[0] &&
+    sample.split("\n").includes(x.quote) &&
+    /^§[59] /.test(x.quote);
+  const cert = x.quote.startsWith("§5 ");
+  return (
+    <>
+      <blockquote className="wide">
+        {x.quote}
+        <small>
+          {x.source} · {x.ref} · {x.id}
+        </small>
+        {old.map((e) => (
+          <small className="red" key={e.id}>
+            {e.name} expired {e.expiry}
+          </small>
+        ))}
+      </blockquote>
+      {example && (
+        <button
+          type="button"
+          className="wide repairButton"
+          onClick={(e) => {
+            const fields = e.currentTarget.form.elements;
+            fields.name.value = cert ? "ISO 27001 renewal" : "Signed Form A";
+            fields.text.value = cert
+              ? "Synthetic renewal MD-20 covers Meridian Digital Solutions hosted services under ISO 27001."
+              : "Synthetic Form A declaration signed on behalf of Meridian Digital Solutions.";
+            fields.expiry.value = cert ? day(365) : "";
+            fields.category.value = cert
+              ? "Certifications"
+              : "Submission forms";
+          }}
+        >
+          <Sparkles />
+          Use synthetic {cert ? "renewal" : "signed form"}
+        </button>
+      )}
+      {fileInput((text, name) => {
+        let form = document.querySelector("dialog form");
+        if (form) {
+          form.elements.text.value = text;
+          form.elements.name.value = name;
+        }
+      })}
+      <Field label="Evidence title" name="name" required />
+      <Field
+        name="category"
+        label="Category"
+        options={[
+          "Submission forms",
+          "Certifications",
+          "Financial documents",
+          "Company registration",
+          "Technical capabilities",
+          "Policies",
+          "Client references",
+          "Previous proposals",
+        ]}
+        value={old[0]?.category || "Submission forms"}
+      />
+      <Field
+        name="text"
+        label="Supporting excerpt"
+        type="area"
+        required
+        rows={4}
+        maxLength={150000}
+      />
+      <Field
+        name="expiry"
+        label="Valid through"
+        type="date"
+        min={day()}
+        required={!!old.length}
+      />
+      <p>
+        Replaces expired links on this clause only. Prior records stay in the
+        vault. Proposal approvals will reopen.
+      </p>
+      <label className="wide">
+        <input name="verified" type="checkbox" required /> I verified the proof
+        and confirm {x.category === "Eligibility" ? "eligibility and " : ""}
+        compliance for this requirement.
+      </label>
+    </>
+  );
+}
 function Draft({ s, i, v, o, save }) {
   let ok = supported(s.text, v, o);
   return (

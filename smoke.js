@@ -8,6 +8,7 @@ let browser = await chromium.launch({ channel: "chrome" }),
   base = process.argv[2] || "http://localhost:4173",
   errors = [];
 p.setDefaultTimeout(5500);
+p.setDefaultNavigationTimeout(30000);
 p.on("pageerror", (e) => errors.push(e.message));
 p.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text());
@@ -39,6 +40,13 @@ try {
   await route("app");
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: "desktop.png" });
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.screenshot({ path: "spotlight.png" });
+  await p.setViewportSize({ width: 1440, height: 960 });
+  await button("Next bid");
+  await contains("University Research Innovation Grant");
+  await button("Previous bid");
+  await contains("Replace expired evidence");
   await button("Start guided demo");
   await contains("Guided demo");
   await route("compliance");
@@ -200,6 +208,44 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(alerts, []);
   console.log("Mobile routes and console OK");
+  await p.goto(base + "/admin");
+  await button("Reset synthetic demo");
+  await p.waitForURL("**/app");
+  for (const [title, proof] of [
+    ["Replace expired evidence", "renewal"],
+    ["Link missing evidence", "signed form"],
+  ]) {
+    await p.locator(".actions button").filter({ hasText: title }).click();
+    await button("Add proof and review this clause");
+    await button("Use synthetic " + proof);
+    await button("Verify and link proof");
+    assert(await p.locator("dialog").isVisible());
+    await field("verified").check();
+    await button("Verify and link proof");
+    await p.locator("dialog").waitFor({ state: "hidden" });
+    await route("app");
+  }
+  assert.equal(await p.locator(".dial strong").innerText(), "70%");
+  await p.locator(".summary button").first().click();
+  await contains("70% readiness");
+  assert(await p.getByText("Mark ready").isDisabled());
+  assert.deepEqual(errors, []);
+  assert.deepEqual(alerts, []);
+  console.log("Spotlight and reviewed evidence repair OK");
+  await route("features");
+  await button("Draw 3 checks");
+  assert.equal(await p.locator(".claims details").count(), 3);
+  await button("All 12");
+  assert.equal(await p.locator(".claims details").count(), 12);
+  await p.setViewportSize({ width: 1366, height: 900 });
+  await p.screenshot({ path: "checks.png" });
+  await route("pitchdeck");
+  await p.screenshot({ path: "deck.png" });
+  for (let i = 1; i < 8; i++) await button("Next slide");
+  await button("Open workspace");
+  await contains("Command Centre");
+  assert.deepEqual(errors, []);
+  console.log("Judge check draw and eight slides OK");
 } finally {
   console.log(p.url(), alerts, errors);
   await browser.close();

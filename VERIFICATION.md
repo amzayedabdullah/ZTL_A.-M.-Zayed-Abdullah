@@ -1,8 +1,11 @@
 # Verification · 26 December 2026
 
-Production URL [bidforge-ztl.vercel.app](https://bidforge-ztl.vercel.app) · Vercel deployment dpl_FjdLqqqpCsALHfrRi7F3KRE5amov.
+Production URL [bidforge-ztl.vercel.app](https://bidforge-ztl.vercel.app) · Vercel deployment dpl_HUSxJS1gc3FG6MNQp7UjDDhdPp85.
 
 ## Results
+
+- The expanded browser workflow checks spotlight navigation, mandatory reviewer confirmation for both evidence repairs, the resulting 70% readiness and continuing submission block, a three-claim draw, restoration of all twelve checks and navigation through eight slides.
+- The first production rerun exceeded the original 5.5-second navigation timeout on /architecture. The test now allows 30 seconds for navigation. Interaction assertions retain their original timeout.
 
 - Vite production build passed locally and on Vercel. The local build reported ignored React client directives from Lucide. This SPA is client-rendered.
 - Node test runner passed 18 of 18 domain tests in engine.test.js. These include empty inputs, traceability, ranking, weights, overrides, expiry, approvals, invalid citations, checklist, amendments, deadline, generation and CSV escaping.

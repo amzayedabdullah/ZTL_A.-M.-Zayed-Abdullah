@@ -8,11 +8,17 @@ A missed clause or expired certificate can disqualify a technically capable appl
 
 ## Guided demo in 90 seconds
 
+Use the arrows in **Bid spotlight** to compare active bids. The dial opens the submission checklist and the recommendation opens the scoring model. **Next actions** belongs to the selected bid. The cards above it describe the active portfolio.
+
 1. **0–15 s** Start the guided demo. Expand Climate Programme.txt and re-extract its nine requirements.
 2. **15–30 s** Open §5 and §9 in Compliance. Inspect their exact excerpts. Compare the conditional bid recommendation with the hard submission blockers.
 3. **30–55 s** In Evidence Vault, edit ISO 27001, add synthetic renewal text and a future expiry. Add a record called Form A with the text “Signed declaration Form A received.”
 4. **55–70 s** In Compliance, confirm §5 eligibility and select Compliant. Link the new record to §9 and select Compliant.
 5. **70–90 s** Regenerate in Proposal Studio, inspect the citations and approve after review. Complete the submission checklist, mark ready and download Matrix CSV or use Print / PDF. Record only a real external submission or an explicitly synthetic test. Admin resets the local demo.
+
+For a shorter demonstration, use **Next actions** on the climate bid. Open the expired certificate, choose **Add proof and review this clause**, load the synthetic renewal, verify the excerpt and confirm. Repeat for the missing signed form. Prior records stay in the vault. The new links clear the two requirements and reopen draft approvals. Readiness changes from 62% to 70% before further review.
+
+The [feature page](https://bidforge-ztl.vercel.app/features) selects three distinct checks for practice. Expand any claim to inspect its input, verification instructions, expected outcome and limitations. The [pitch deck](https://bidforge-ztl.vercel.app/pitchdeck) pairs the workflow narrative with figures from the current local demo.
 
 ## Run locally
 
