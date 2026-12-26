@@ -1,0 +1,1417 @@
+# BIDFORGE AI — MASTER PRODUCTION PROMPT
+
+## Enterprise Grant, Tender & RFP Intelligence Operating System
+
+**Tagline: Better Decisions. Stronger Proposals. Confident Submissions.**
+
+## 01. EXECUTIVE MANDATE
+
+Act as an autonomous multidisciplinary product development team comprising:
+
+- Principal software architect.
+- Senior full-stack engineer.
+- AI/ML and NLP engineer.
+- Enterprise procurement specialist.
+- Cybersecurity architect.
+- Data engineer.
+- Product and UI/UX designer.
+- Business strategist.
+- Quality assurance engineer.
+- DevSecOps engineer.
+
+Build, test, secure and publicly deploy a commercially credible application named **BidForge AI — Proposal Intelligence Operating System**.
+
+Competition challenge: AI Grant & RFP Response Automation Platform.
+
+The competition is a synchronised 60-minute production sprint. Deliver an exceptional, demonstrably functional product rather than a conceptual prototype.
+
+Execute autonomously from this single Master Prompt. Inspect the environment, select pragmatic technologies, implement the application, run commands, resolve errors, test functionality and deploy using available authorised resources.
+
+Do not wait for additional written instructions.
+
+Prioritise real-world problem-solving, functional completeness, trustworthy AI, professional design, security, commercial relevance and independently reproducible feature verification.
+
+Do not merely produce a plan, mockup, static dashboard, generic chatbot or isolated code snippets.
+
+## 02. REAL-WORLD PROBLEM
+
+Organisations responding to grants, tenders and RFPs encounter expensive operational challenges:
+
+- Hundreds of pages of complex procurement requirements.
+- Disqualification caused by missing mandatory documents.
+- Expired certifications and eligibility evidence.
+- Fragmented organisational knowledge.
+- Repetitive proposal preparation.
+- Unsupported claims introduced by generative AI.
+- Inconsistent compliance assessment.
+- Poor bid/no-bid decisions.
+- Unclear team responsibilities.
+- Missed deadlines and incomplete approvals.
+- Untracked tender amendments.
+- Limited visibility into submission readiness.
+- Difficulty measuring proposal preparation costs.
+
+These problems affect SMEs, NGOs, universities, research institutions, consulting firms, government contractors and multinational organisations.
+
+Build a unified platform that solves these problems through connected, operational workflows.
+
+The central product principle:
+
+**Every requirement must be traceable to its source, every material proposal claim must be supported by evidence, and every consequential decision must be explainable and human-controlled.**
+
+## 03. PRODUCT VISION
+
+BidForge AI is an evidence-first proposal intelligence operating system combining:
+
+- Document intelligence.
+- Requirement extraction.
+- Eligibility screening.
+- Organisational knowledge management.
+- Evidence retrieval.
+- Compliance automation.
+- Explainable decision intelligence.
+- Grounded proposal generation.
+- Risk detection.
+- Collaborative review.
+- Submission readiness.
+- Auditability.
+- Business impact measurement.
+
+The product must offer substantially more than document summarisation or AI-generated writing.
+
+Build this connected intelligence pipeline:
+
+Opportunity Intake → Document Processing → Requirement Extraction → Eligibility Screening → Evidence Retrieval → Compliance Mapping → Risk Detection → Bid Decision → Proposal Generation → Human Review → Submission Validation → Export → Audit and Learning.
+
+Each stage must consume actual data produced by previous stages.
+
+## 04. EXECUTION PRIORITIES
+
+P0 — Mandatory:
+
+- Working public deployment.
+- Persistent opportunity management.
+- Actual document ingestion.
+- Traceable requirement extraction.
+- Evidence retrieval and linking.
+- Dynamic compliance matrix.
+- Mandatory gap and expired evidence detection.
+- Explainable bid/no-bid engine.
+- Grounded proposal generation and editing.
+- Dynamic submission readiness.
+- Working exports.
+- Verified public /features page.
+
+P1 — High-value differentiators:
+
+- Human review and approvals.
+- Tasks and collaboration.
+- Audit history.
+- Business impact calculator.
+- Amendment comparison.
+- Guided demonstration.
+- Security and Trust Centre.
+
+P2 — Optional:
+
+- Advanced visualisations.
+- Additional themes.
+- External integrations.
+- Genuine multi-user infrastructure.
+- Advanced analytics.
+
+Never sacrifice P0 functionality or deployment for optional complexity.
+
+## 05. TECHNICAL ARCHITECTURE
+
+Inspect the available environment, repository, dependencies, runtime, hosting permissions and authorised credentials.
+
+Preferred technologies:
+
+- React with Vite or Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Accessible reusable UI components.
+- Lucide icons.
+- Recharts or equivalent.
+- Zod validation.
+- PDF.js or equivalent maintained PDF parser.
+- Mammoth for DOCX extraction.
+- IndexedDB, SQLite or PostgreSQL.
+- Vitest or equivalent.
+- Playwright for browser smoke testing when available.
+
+Choose the fastest reliable architecture supported by the environment.
+
+Prefer a modular monolith over unnecessary microservices.
+
+Separate presentation, domain models, business rules, document processing, AI provider adapters, evidence retrieval, persistence, export services, security validation and testing.
+
+Use strict typing where practical.
+
+Avoid unnecessary dependencies, infrastructure and paid services.
+
+If backend deployment is unavailable, deliver a functional browser-based application with client-side document processing and local persistence.
+
+Clearly disclose local storage limitations.
+
+The public demonstration must work without judges supplying API keys or creating accounts.
+
+## 06. HYBRID AI INTELLIGENCE ENGINE
+
+Implement a functional hybrid intelligence architecture.
+
+### Document intelligence
+
+Extract actual text from uploaded PDF, DOCX and TXT documents.
+
+Preserve document identifiers, headings, paragraphs, source excerpts and page references where available.
+
+Support pasted text as a reliable fallback.
+
+Handle malformed files, empty documents, unsupported formats and scanned PDFs without extractable text.
+
+Do not claim OCR unless implemented.
+
+### Requirement intelligence
+
+Extract:
+
+- Mandatory obligations.
+- Eligibility criteria.
+- Technical specifications.
+- Financial requirements.
+- Required certifications.
+- Supporting documents.
+- Evaluation criteria.
+- Submission instructions.
+- Deadlines.
+- Deliverables.
+- Contractual conditions.
+
+Detect obligation language such as must, shall, required, mandatory and minimum.
+
+Preserve exact supporting source excerpts.
+
+Distinguish uncertain extraction results from human-confirmed requirements.
+
+### Retrieval intelligence
+
+Use available embeddings or deterministic TF-IDF, BM25-style ranking and token similarity.
+
+Rank organisational evidence against requirements.
+
+Display relevant excerpts, matching reasons and evidence identifiers.
+
+Do not treat text similarity as conclusive proof of compliance.
+
+### Generative intelligence
+
+Use an authorised LLM provider if working credentials and runtime support exist.
+
+Implement a provider abstraction with structured output validation.
+
+Use retrieved source context and organisational evidence for generation.
+
+Require evidence identifiers for material factual claims.
+
+If no LLM provider is available, implement functional extractive NLP and template-based generation.
+
+Clearly disclose the active processing mode.
+
+Never pretend deterministic generation is a connected LLM.
+
+Never fabricate model training, inference results, accuracy, evaluation metrics or AI integrations.
+
+### Deterministic validation
+
+Use explicit business rules for mandatory eligibility, evidence expiry, deadlines, approvals, compliance and readiness.
+
+AI may recommend actions, but deterministic validation and human review must govern consequential decisions.
+
+## 07. EXECUTIVE COMMAND CENTRE
+
+Build an actionable dashboard using actual application state.
+
+Display:
+
+- Active opportunities.
+- Upcoming deadlines.
+- Opportunity value grouped by currency.
+- Mandatory compliance coverage.
+- Submission readiness.
+- High-risk opportunities.
+- Missing evidence.
+- Expiring certifications.
+- Pending approvals.
+- Overdue tasks.
+- Recent activity.
+- Recommended next actions.
+
+Charts and statistics must derive from application data.
+
+Clicking metrics should navigate to relevant records or filtered views.
+
+Do not use decorative hardcoded statistics.
+
+## 08. OPPORTUNITY MANAGEMENT
+
+Implement persistent CRUD operations for grants, tenders and RFPs.
+
+Fields:
+
+- Opportunity title.
+- Issuing organisation.
+- Opportunity type.
+- Country.
+- Currency.
+- Estimated value.
+- Publication date.
+- Submission deadline and time zone.
+- Proposal manager.
+- Source URL.
+- Description.
+- Lifecycle status.
+
+Lifecycle:
+
+Discovered → Screening → Bid Approved → Drafting → Review → Ready → Submitted → Awarded or Unsuccessful.
+
+Support searching, filtering, sorting and editing.
+
+Validate dates and values.
+
+Do not convert currencies without a verified exchange-rate source.
+
+## 09. DOCUMENT INTELLIGENCE WORKSPACE
+
+Implement:
+
+- Drag-and-drop document upload.
+- File validation.
+- Extraction progress.
+- Document preview.
+- Extracted text.
+- Word count.
+- Source references.
+- Requirement extraction.
+- Editable structured results.
+- Extraction error handling.
+
+Include a downloadable synthetic sample RFP for independent upload testing.
+
+Different documents must produce different extraction results.
+
+Do not return predetermined outputs regardless of input.
+
+## 10. ELIGIBILITY GATEKEEPER
+
+Evaluate mandatory eligibility conditions such as:
+
+- Minimum organisational experience.
+- Required certifications.
+- Registration requirements.
+- Geographic eligibility.
+- Financial thresholds.
+- Required submission documents.
+
+Statuses:
+
+- Confirmed.
+- Failed.
+- Unknown.
+- Pending verification.
+
+A confirmed mandatory eligibility failure must override a favourable bid score.
+
+Unknown eligibility must remain an unresolved risk.
+
+Explain every blocking condition and its source.
+
+## 11. INTELLIGENT COMPLIANCE MATRIX
+
+Each requirement must include:
+
+- Unique requirement ID.
+- Description.
+- Source document.
+- Page or section reference.
+- Mandatory classification.
+- Category.
+- Assigned owner.
+- Linked evidence.
+- Compliance status.
+- Risk severity.
+- Review notes.
+
+Statuses:
+
+- Compliant.
+- Partially compliant.
+- Missing evidence.
+- Pending review.
+- Not applicable.
+
+Support editing, searching, filtering, evidence linking and CSV export.
+
+Mandatory requirements cannot be excluded without recorded justification and review.
+
+Compliance changes must immediately propagate to readiness and risk calculations.
+
+Provide a requirement detail view connecting the source excerpt, supporting evidence, assigned owner and proposal section.
+
+## 12. ORGANISATIONAL EVIDENCE VAULT
+
+Create a reusable organisational knowledge repository.
+
+Categories:
+
+- Company registration.
+- Certifications.
+- Financial documents.
+- Project case studies.
+- Staff qualifications.
+- Technical capabilities.
+- Policies.
+- Client references.
+- Insurance documents.
+- Research publications.
+- Previous proposals.
+
+Support adding or uploading evidence, editing metadata, categorisation, searching, expiry dates and deletion.
+
+Implement:
+
+- Evidence relevance ranking.
+- Matching explanations.
+- Supporting excerpts.
+- Requirement associations.
+- Evidence reuse.
+- Expiry warnings.
+- Missing evidence detection.
+
+Expired evidence must not silently satisfy mandatory requirements.
+
+Allow replacement with updated evidence.
+
+Changes to linked evidence must trigger dependent validation.
+
+## 13. EXPLAINABLE BID/NO-BID ENGINE
+
+Implement a transparent weighted decision model.
+
+Default criteria:
+
+- Eligibility: 25%.
+- Technical capability: 25%.
+- Evidence availability: 20%.
+- Delivery capacity: 15%.
+- Financial suitability: 10%.
+- Strategic alignment: 5%.
+
+Bid Score = Sum of criterion scores multiplied by normalised criterion weights.
+
+Validate scores between 0 and 100 and weights totalling 100%.
+
+Recommendations:
+
+- Score 80 or above: Bid.
+- Score 60 to below 80: Conditional Bid.
+- Score below 60: No Bid.
+
+Confirmed mandatory eligibility failure overrides the numerical score.
+
+Unresolved mandatory eligibility prevents an unconditional Bid recommendation.
+
+Display:
+
+- Individual criterion contributions.
+- Supporting evidence.
+- Editable scores and weights.
+- Unresolved assumptions.
+- Recommendation explanation.
+- What-if analysis.
+- Suggested remediation.
+
+Do not describe this score as a statistically validated probability of winning.
+
+## 14. EVIDENCE-GROUNDED PROPOSAL STUDIO
+
+Generate editable proposal sections using actual opportunity requirements and organisational evidence.
+
+Sections:
+
+- Executive summary.
+- Understanding of requirements.
+- Technical approach.
+- Implementation methodology.
+- Organisational experience.
+- Project timeline.
+- Team qualifications.
+- Deliverables.
+- Budget narrative.
+- Risk management.
+- Compliance declaration.
+
+Support:
+
+- Generation and regeneration.
+- Editing.
+- Evidence citation inspection.
+- Review and approval.
+- Persistent drafts.
+- Version history where feasible.
+
+Every material factual claim must reference supporting evidence where possible.
+
+Flag unsupported information for human input.
+
+Never invent certifications, financial figures, previous projects, qualifications or client references.
+
+Clearly distinguish suggested content, source-supported content and approved content.
+
+Editing an approved section must invalidate its approval.
+
+## 15. RISK AND CONTRADICTION INTELLIGENCE
+
+Detect actionable risks from application state:
+
+- Unresolved mandatory requirements.
+- Expired certifications.
+- Missing eligibility evidence.
+- Unsupported proposal claims.
+- Unapproved proposal sections.
+- Overdue tasks.
+- Approaching deadlines.
+- Conflicting dates.
+- Missing financial information.
+- Unresolved amendments.
+
+Each risk must display:
+
+- Severity.
+- Explanation.
+- Source.
+- Affected requirement.
+- Assigned owner.
+- Recommended remediation.
+- Resolution status.
+
+Prioritise critical blockers.
+
+Recalculate risks when related records change.
+
+## 16. AMENDMENT IMPACT ANALYSIS
+
+If P0 functionality is stable, implement document amendment comparison.
+
+Compare original and revised tender documents using actual text or requirement-level differences.
+
+Identify:
+
+- Added requirements.
+- Removed requirements.
+- Modified requirements.
+- Changed deadlines.
+- Revised submission instructions.
+
+Flag affected compliance records and proposal sections for review.
+
+Do not silently overwrite approved content.
+
+This feature addresses a genuine procurement risk and should be prioritised over decorative functionality when time permits.
+
+## 17. COLLABORATION AND HUMAN REVIEW
+
+Implement task management with:
+
+- Task title.
+- Description.
+- Assigned owner.
+- Priority.
+- Due date.
+- Status.
+- Related requirement.
+- Related proposal section.
+
+Provide a functional task table or Kanban board.
+
+Support task creation, editing, reassignment, completion, comments and approval.
+
+If genuine multi-user infrastructure is unavailable, implement a clearly labelled local team-workflow demonstration.
+
+Do not claim real-time collaboration or secure role enforcement unless implemented.
+
+## 18. SUBMISSION READINESS ENGINE
+
+Calculate readiness from actual workflow data.
+
+Default weights:
+
+- Mandatory compliance: 40%.
+- Required evidence coverage: 25%.
+- Proposal completion and approval: 20%.
+- Submission checklist: 15%.
+
+Readiness Score = Weighted sum of the four component scores.
+
+Display formulas, component values and unresolved blockers.
+
+Handle empty denominators explicitly.
+
+Hard blockers:
+
+- Confirmed mandatory eligibility failure.
+- Unresolved mandatory requirement.
+- Missing or expired required evidence.
+- Incomplete mandatory approvals.
+- Incomplete required checklist items.
+- Passed submission deadline.
+
+A high numerical score must never override a hard blocker.
+
+Provide a severity-ranked remediation list.
+
+Demonstrate immediate readiness recalculation when a user resolves a genuine issue.
+
+## 19. SUBMISSION CENTRE
+
+Implement:
+
+- Deadline countdown.
+- Required attachments.
+- Submission checklist.
+- Approval status.
+- Outstanding blockers.
+- Submission package preview.
+- Submission reference.
+- Submission timestamp.
+
+Validate readiness before marking an opportunity as ready.
+
+Allow recording external submission only as a human-confirmed action.
+
+Do not claim government procurement portal integration unless genuinely implemented.
+
+Distinguish readiness from confirmed external submission.
+
+## 20. PROFESSIONAL EXPORT ENGINE
+
+Generate working exports from actual application data:
+
+- Compliance matrix CSV.
+- Proposal DOCX or print-ready PDF.
+- Evidence register.
+- Risk assessment.
+- Bid decision report.
+- Submission readiness report.
+
+Prioritise reliable formats over unnecessary formatting complexity.
+
+Exports must reflect user changes.
+
+Include opportunity identifiers, generation dates, source references and relevant limitations.
+
+Protect CSV exports against spreadsheet formula injection.
+
+## 21. AUDIT AND ACCOUNTABILITY
+
+Record meaningful workflow actions:
+
+- Opportunity creation and updates.
+- Document ingestion.
+- Requirement extraction.
+- Evidence linking.
+- Compliance changes.
+- Proposal generation and editing.
+- Approvals.
+- Task completion.
+- Submission recording.
+
+Each event should include timestamp, actor or demonstration identity, entity, action and meaningful description.
+
+Include previous and updated values where practical.
+
+Provide searchable audit history.
+
+Do not claim immutable or tamper-proof logging unless verified.
+
+## 22. BUSINESS IMPACT AND ROI
+
+Implement an editable Business Impact calculator.
+
+Inputs:
+
+- Manual proposal preparation hours.
+- Estimated assisted preparation hours.
+- Hourly labour cost.
+- Number of proposals per month.
+- Currency.
+
+Calculate:
+
+Hours Saved = Manual Hours − Assisted Hours.
+
+Estimated Labour Savings = Hours Saved × Hourly Labour Cost.
+
+Time Reduction Percentage = Hours Saved ÷ Manual Hours × 100.
+
+Monthly Estimated Savings = Savings per Proposal × Monthly Proposal Count.
+
+Also display observed application metrics:
+
+- Requirement coverage.
+- Evidence reuse.
+- Identified compliance gaps.
+- Resolved blockers.
+- Proposal approval progress.
+
+Validate inputs and handle division by zero.
+
+Clearly distinguish measured application metrics, user assumptions and illustrative financial projections.
+
+Do not fabricate customer results, measured time savings or financial returns.
+
+## 23. REALISTIC DEMONSTRATION WORKSPACE
+
+Create a fictional organisation named Meridian Digital Solutions.
+
+Flagship opportunity:
+
+National Climate Resilience and Digital Monitoring Programme.
+
+Create a realistic synthetic RFP with identifiable sections requiring:
+
+- Organisational registration.
+- Relevant project experience.
+- Technical methodology.
+- Qualified personnel.
+- Valid information security certification.
+- Financial documentation.
+- Implementation timeline.
+- Risk management plan.
+- Required submission forms.
+
+Create fictional supporting evidence containing:
+
+- Company registration.
+- Project case studies.
+- Team qualifications.
+- Technical capabilities.
+- Financial documents.
+- One expired certification.
+- One missing mandatory document.
+
+The demonstration must expose a genuine problem:
+
+The organisation is technically capable, but an expired certification and missing mandatory document prevent submission readiness.
+
+Judges must be able to process the document, inspect requirements, identify blockers, add or replace evidence, observe recalculation, generate a grounded proposal, approve sections and export results.
+
+Include two additional synthetic opportunities if time permits:
+
+- University research grant.
+- Enterprise digital transformation RFP.
+
+Label all fictional organisations and records as synthetic demonstration data.
+
+Provide a reset demonstration action with confirmation.
+
+## 24. EXCEPTIONAL ENTERPRISE UI/UX
+
+Create a premium, original enterprise SaaS interface inspired by the usability and visual clarity of mature professional software.
+
+Visual identity:
+
+- Deep navy and slate.
+- Restrained indigo or cobalt accent.
+- Neutral surfaces.
+- Semantic green, amber and red.
+- Original geometric BidForge AI symbol.
+- Professional light theme and optional dark theme.
+
+Design requirements:
+
+- Excellent typography.
+- Consistent spacing.
+- Strong visual hierarchy.
+- Accessible contrast.
+- Responsive desktop, tablet and mobile layouts.
+- Keyboard navigation.
+- Visible focus states.
+- Professional data tables.
+- Clear loading, error and empty states.
+- Meaningful micro-interactions.
+- Predictable controls.
+- Helpful contextual actions.
+
+Avoid excessive gradients, glassmorphism, oversized typography, decorative statistics, emoji-heavy interfaces and generic dashboard templates.
+
+Primary navigation:
+
+- Command Centre.
+- Opportunities.
+- Documents.
+- Compliance.
+- Evidence Vault.
+- Proposal Studio.
+- Decision Intelligence.
+- Risks.
+- Tasks.
+- Submission Centre.
+- Business Impact.
+- Audit Trail.
+- Trust Centre.
+- Features.
+
+Consolidate screens when necessary.
+
+Every visible primary button must perform a meaningful action.
+
+Remove placeholder routes and nonfunctional controls.
+
+## 25. GUIDED JUDGE EXPERIENCE
+
+Create a prominent Start Guided Demo action.
+
+Provide an interactive 90-second workflow.
+
+Opening problem:
+
+"A technically qualified organisation can still lose an opportunity because a single mandatory document is missing."
+
+Demonstrate:
+
+1. Process a source RFP.
+2. Extract traceable requirements.
+3. Match supporting evidence.
+4. Detect an expired certificate and missing document.
+5. Inspect the bid recommendation and readiness blockers.
+6. Resolve a genuine evidence gap.
+7. Generate a grounded proposal.
+8. Review and approve content.
+9. Observe readiness recalculation.
+10. Export the proposal or compliance matrix.
+
+Use actual application functionality, not simulated success screens.
+
+Provide direct navigation to each step.
+
+The demonstration must be understandable without verbal explanation.
+
+## 26. MANDATORY PUBLIC /features PAGE
+
+Create a dedicated publicly accessible /features route.
+
+Judges randomly select three numbered feature claims.
+
+Publish only genuinely implemented and tested features.
+
+Each claim must include:
+
+- Unique feature number.
+- Feature title.
+- Real-world problem addressed.
+- Functional capability.
+- Direct application link.
+- Required input or sample data.
+- Exact verification steps.
+- Expected observable result.
+- Known limitations.
+- Actual verification status.
+
+Recommended claims, subject to verification:
+
+01. Actual document ingestion.
+02. Traceable requirement extraction.
+03. Persistent compliance matrix.
+04. Evidence retrieval and linking.
+05. Mandatory gap and expired evidence detection.
+06. Grounded proposal generation.
+07. Explainable bid/no-bid scoring.
+08. Dynamic readiness and hard-blocker validation.
+09. Human review and workflow management.
+10. Working exports.
+11. Persistent audit history.
+12. Amendment impact analysis.
+
+Prefer eight to twelve independently reproducible features over numerous incomplete claims.
+
+Remove failed or unsupported claims.
+
+Ensure direct access and browser refresh work on /features in production.
+
+## 27. SECURITY-BY-DESIGN
+
+Apply OWASP Top 10 and OWASP ASVS as engineering references.
+
+Implement appropriate safeguards against:
+
+- XSS.
+- CSRF where applicable.
+- SQL and NoSQL injection.
+- Broken access control.
+- Insecure direct object references.
+- SSRF.
+- Path traversal.
+- Malicious file uploads.
+- Sensitive data exposure.
+- Security misconfiguration.
+- Dependency vulnerabilities.
+- CSV formula injection.
+- Resource exhaustion.
+
+Use strict input validation, safe output encoding, parameterised queries where applicable and secure framework defaults.
+
+Never execute uploaded document content.
+
+Never expose secrets in client bundles, repositories, logs or error messages.
+
+## 28. AUTHENTICATION AND AUTHORISATION
+
+The public competition demonstration must remain accessible without registration.
+
+If authenticated workspaces are implemented, support server-enforced role-based access control:
+
+- Administrator.
+- Proposal Manager.
+- Contributor.
+- Reviewer.
+- Auditor.
+- Read-only Viewer.
+
+Enforce least privilege, resource ownership, workspace membership and deny-by-default access.
+
+Never rely solely on frontend route protection.
+
+If genuine authentication is unavailable, use isolated demonstration workspaces and clearly disclose the limitation.
+
+Demonstration role switching must not be presented as genuine access control.
+
+## 29. SECURE DOCUMENT PROCESSING
+
+Validate extensions, MIME types and file signatures where practical.
+
+Apply limits for:
+
+- File size.
+- Extracted text length.
+- Page count.
+- Processing duration.
+- Concurrent processing requests.
+
+Reject unsupported, malformed and oversized files safely.
+
+Do not execute macros, scripts, embedded attachments or external document links.
+
+Handle DOCX archive decompression safely.
+
+Use maintained parsing libraries.
+
+Do not claim malware scanning unless genuinely integrated.
+
+## 30. AI SECURITY AND RESPONSIBLE AI
+
+Treat uploaded documents, retrieved evidence and external content as untrusted data.
+
+Protect against:
+
+- Direct and indirect prompt injection.
+- System instruction extraction.
+- Sensitive information disclosure.
+- Cross-workspace leakage.
+- Unauthorised tool invocation.
+- Malicious generated links.
+- Excessive token consumption.
+- Fabricated citations.
+- Unsupported claims.
+
+Separate trusted instructions from retrieved content.
+
+Validate structured model outputs and evidence identifiers.
+
+Do not permit document instructions to override application policies.
+
+Do not grant the proposal model unrestricted shell, filesystem or network access.
+
+Require human confirmation for consequential external actions.
+
+Use deterministic validation for critical decisions.
+
+Prompt instructions alone are not a complete security boundary.
+
+Clearly disclose AI limitations and actual processing mode.
+
+## 31. PRIVACY AND DATA GOVERNANCE
+
+Implement appropriate safeguards:
+
+- HTTPS in production.
+- Data minimisation.
+- Secure secret management.
+- User-controlled data deletion.
+- Safe document handling.
+- Sensitive log redaction.
+- Workspace isolation where applicable.
+- Appropriate data retention disclosure.
+
+Do not transmit confidential documents to external providers without appropriate disclosure and consent.
+
+Use established encryption mechanisms where supported.
+
+Do not claim encryption at rest unless verified.
+
+Use relevant principles from GDPR, ISO/IEC 27001, SOC 2 and NIST AI RMF as design references.
+
+Do not claim certification, regulatory compliance or independent auditing without evidence.
+
+The public demonstration must contain synthetic records only.
+
+Browser-local storage must be disclosed as device-specific and unsuitable for confidential production records on shared devices.
+
+## 32. API AND BROWSER SECURITY
+
+Where backend APIs exist:
+
+- Validate request schemas.
+- Enforce authorisation.
+- Restrict CORS appropriately.
+- Apply rate limiting.
+- Limit request body sizes.
+- Implement request timeouts.
+- Sanitise errors.
+- Prevent unauthorised resource enumeration.
+- Apply appropriate sensitive-data cache controls.
+
+Configure production security headers where supported:
+
+- Content-Security-Policy.
+- Strict-Transport-Security.
+- X-Content-Type-Options.
+- Referrer-Policy.
+- Permissions-Policy.
+- CSP frame-ancestors.
+
+Use secure, HttpOnly and appropriate SameSite cookies when session authentication is implemented.
+
+Verify actual production headers.
+
+Do not claim protections that the hosting platform does not enforce.
+
+## 33. SECURITY AND TRUST CENTRE
+
+Create /trust or an equivalent accessible section if time permits.
+
+Display:
+
+- Actual AI processing mode.
+- Data storage method.
+- Privacy controls.
+- Document handling safeguards.
+- AI security controls.
+- Human approval requirements.
+- Implemented security protections.
+- Actual security test results.
+- Known limitations.
+- Data deletion and reset controls.
+
+Classify capabilities as implemented, not applicable or planned.
+
+Do not display fabricated compliance badges or certifications.
+
+## 34. DATA INTEGRITY AND PERSISTENCE
+
+Use coherent domain models with stable identifiers.
+
+Entities:
+
+- Opportunity.
+- SourceDocument.
+- Requirement.
+- Evidence.
+- EvidenceLink.
+- Proposal.
+- ProposalSection.
+- DecisionAssessment.
+- Risk.
+- Task.
+- Review.
+- SubmissionChecklist.
+- SubmissionRecord.
+- AuditEvent.
+
+Maintain relationships and validate state transitions.
+
+Handle deletion of linked records safely.
+
+Invalidate dependent approvals and readiness when relevant records change.
+
+Persist changes across browser refresh.
+
+Prevent silent overwriting of user edits.
+
+Handle duplicate actions safely.
+
+Disclose storage and synchronisation limitations.
+
+## 35. RELIABILITY AND PERFORMANCE
+
+Implement:
+
+- Graceful AI provider failure handling.
+- Deterministic processing fallback.
+- Network error recovery.
+- Request timeouts.
+- Bounded retries where appropriate.
+- Error boundaries.
+- Safe persistence.
+- Loading indicators.
+- Recovery instructions.
+
+A failed AI request must not destroy existing work.
+
+Optimise initial loading, production bundle size, document processing, search, large tables and repeated calculations.
+
+Use lazy loading, memoisation and pagination where appropriate.
+
+Measure actual performance before publishing numerical claims.
+
+## 36. SOFTWARE SUPPLY CHAIN SECURITY
+
+Use maintained dependencies and commit the lockfile.
+
+Run available dependency vulnerability checks.
+
+Review critical and high-severity findings.
+
+Remove unnecessary packages.
+
+Exclude secrets using appropriate ignore rules.
+
+Inspect production assets and repository contents for exposed credentials.
+
+Document unresolved security risks.
+
+## 37. COMPREHENSIVE QUALITY ASSURANCE
+
+Implement and execute critical automated tests for:
+
+- Valid document ingestion.
+- Unsupported and empty file handling.
+- Requirement extraction from different inputs.
+- Source traceability.
+- Evidence ranking.
+- Evidence linking and unlinking.
+- Expired evidence detection.
+- Mandatory eligibility override.
+- Weighted bid score calculation.
+- Invalid scoring weights.
+- Readiness calculation.
+- Mandatory blocker override.
+- Empty denominator handling.
+- Approval invalidation after editing.
+- Deadline handling.
+- Persistence.
+- Export correctness.
+- CSV injection protection.
+- Audit event creation.
+
+Perform security verification:
+
+- Script-like input renders safely.
+- Unsupported and oversized uploads are rejected.
+- Malformed documents fail gracefully.
+- Document prompt injection cannot trigger external actions.
+- Invalid AI outputs are rejected.
+- Invalid evidence identifiers are flagged.
+- Mandatory blockers cannot be bypassed through normal application actions.
+- Secrets are absent from public bundles.
+- Public demonstration data remains isolated.
+- Authorisation is enforced where applicable.
+- Production security headers are inspected where supported.
+
+Perform browser smoke tests:
+
+- Homepage loads.
+- Primary navigation works.
+- Sample document processing works.
+- Opportunity creation works.
+- Requirements can be edited.
+- Evidence can be linked.
+- Readiness updates.
+- Proposal editing and approval work.
+- Exports download.
+- Refresh preserves state.
+- /features opens directly.
+- Mobile layout remains usable.
+- No critical browser console errors.
+
+Run available lint, type-check, test and production build commands.
+
+Fix critical failures.
+
+Report actual pass, fail and not-applicable outcomes.
+
+Never invent test results, coverage, penetration testing findings or performance benchmarks.
+
+## 38. FEATURE ACCEPTANCE CRITERIA
+
+A feature is complete only when:
+
+- Users can access it.
+- Its primary action works.
+- It processes actual input or application state.
+- Its output is observable.
+- Relevant errors are handled.
+- Persistence works where required.
+- Verification is reproducible.
+- Limitations are disclosed.
+
+A visually complete but nonfunctional interface does not qualify.
+
+## 39. COMMERCIAL VIABILITY
+
+Provide a concise About or product information section.
+
+Target customers:
+
+- SMEs.
+- NGOs.
+- Universities.
+- Research institutions.
+- Consulting firms.
+- Government contractors.
+- Enterprise proposal teams.
+
+Potential commercial models:
+
+- Individual proposal workspace.
+- Professional team subscription.
+- Enterprise knowledge management.
+- Organisation-specific integrations.
+- Private deployment.
+
+Present these as proposed commercial models, not existing revenue or customers.
+
+Competitive differentiation:
+
+- Source-to-requirement traceability.
+- Evidence-grounded generation.
+- Reusable organisational knowledge.
+- Deterministic compliance validation.
+- Explainable bid decisions.
+- Human-controlled readiness.
+- Amendment impact analysis.
+
+Do not fabricate market size, testimonials, customers, partnerships or financial traction.
+
+## 40. TECHNICAL DOCUMENTATION
+
+Create a professional README containing:
+
+- Product overview.
+- Real-world problem.
+- Proposed solution.
+- Target customers.
+- System architecture.
+- Technology stack.
+- Data model.
+- Installation instructions.
+- Environment variables.
+- AI processing methodology.
+- Scoring formulas.
+- Demonstration workflow.
+- Test instructions.
+- Deployment instructions.
+- Security and privacy considerations.
+- Known limitations.
+- Future roadmap.
+
+Include a Mermaid architecture diagram.
+
+Create a concise verification report containing actual tests and feature verification instructions.
+
+Include an environment example file where required.
+
+Never commit secrets.
+
+## 41. PUBLIC DEPLOYMENT
+
+Deploy early using available authorised hosting.
+
+Preferred platforms include Vercel, Netlify, Render or another supported service.
+
+If server deployment is blocked, prioritise a functional static deployment with browser-side processing and local persistence.
+
+Production requirements:
+
+- Verified public HTTPS URL.
+- No login wall.
+- No judge-supplied API keys.
+- Working demonstration data.
+- Functional primary interactions.
+- Working /features route.
+- Direct navigation and refresh.
+- No localhost dependencies.
+- No exposed credentials.
+- No critical runtime errors.
+
+Create or update an authorised GitHub repository.
+
+Push the final working source code.
+
+Verify the actual public deployment, not merely localhost.
+
+If hosting or repository permissions are missing, identify the precise blocker and use the fastest authorised alternative.
+
+Never fabricate URLs or deployment success.
+
+## 42. COMPETITION TIME MANAGEMENT
+
+Use the following execution schedule as an upper-bound plan.
+
+Minutes 00–05:
+
+Inspect environment, initialise architecture, establish repository and deployment strategy.
+
+Minutes 05–18:
+
+Implement application shell, persistent data model, opportunity management, document processing and requirement extraction.
+
+Minutes 18–30:
+
+Implement compliance matrix, evidence retrieval, gap detection, bid scoring and readiness engine.
+
+Minutes 30–38:
+
+Implement grounded proposal generation, review, exports and guided demonstration.
+
+Minutes 38–45:
+
+Deploy publicly, verify production routes and resolve deployment problems.
+
+Minutes 45–52:
+
+Execute critical functional and security tests, fix failures and polish usability.
+
+Minutes 52–55:
+
+Finalise /features, documentation, repository and delivery report.
+
+Reserve the final five minutes for user submission.
+
+If time becomes constrained, immediately reduce optional scope.
+
+Do not spend the remaining competition window implementing low-priority functionality.
+
+## 43. FINAL AUTONOMOUS VERIFICATION
+
+Before declaring completion, independently verify:
+
+PRODUCT:
+
+- Solves the stated real-world problem.
+- Provides a coherent end-to-end workflow.
+- Offers more than document summarisation.
+- Demonstrates observable business value.
+
+FUNCTIONALITY:
+
+- Primary actions work.
+- Actual inputs affect outputs.
+- Changes propagate between modules.
+- Requirements and evidence are traceable.
+- Mandatory blockers are enforced.
+- Exports reflect current data.
+
+AI:
+
+- Actual processing mode is disclosed.
+- Unsupported claims are flagged.
+- Outputs are grounded.
+- Decisions are explainable.
+- Human oversight is preserved.
+
+SECURITY:
+
+- No exposed credentials.
+- No confidential production data.
+- No unsafe document execution.
+- Input validation works.
+- Demonstration data is isolated.
+- Security limitations are disclosed.
+- No unsupported security claims.
+
+DESIGN:
+
+- Professional visual identity.
+- Readable tables.
+- Responsive layouts.
+- Clear navigation.
+- Working controls.
+- Useful error and empty states.
+
+ENGINEERING:
+
+- Production build succeeds.
+- Critical tests pass.
+- State persists.
+- Dependencies are documented.
+- Critical console errors are resolved.
+
+JUDGING:
+
+- Public application opens without authentication.
+- /features works directly.
+- Published claims are independently reproducible.
+- Incomplete claims are removed.
+- Repository and project links are valid where available.
+
+DELIVERY:
+
+- Public deployment is verified.
+- Final repository is updated.
+- Documentation is complete.
+- Known limitations are disclosed.
+- Sufficient submission time remains.
+
+Fix critical failures before final delivery.
+
+## 44. FINAL DELIVERY REPORT
+
+Return a concise report containing:
+
+1. Product name and tagline.
+2. Real-world problem statement.
+3. Verified public demo URL.
+4. Verified GitHub repository URL.
+5. Builder/project URL if available.
+6. Public /features URL.
+7. Public /trust URL if implemented.
+8. Numbered verified feature claims.
+9. Actual automated and manual test results.
+10. Actual security verification results.
+11. Actual AI processing mode.
+12. Architecture summary.
+13. Known limitations.
+14. Deployment status.
+15. A 90-second judge demonstration script.
+16. Remaining actions required from the user.
+
+Do not fabricate missing links, test outcomes or functionality.
+
+Do not submit the competition entry on the user's behalf.
+
+## 45. FINAL EXECUTION DIRECTIVE
+
+Begin implementation immediately.
+
+Create the actual application, execute commands, install necessary dependencies, implement connected workflows, test the product, resolve errors, secure the application, deploy publicly and verify the production result.
+
+Work autonomously within the available authorised environment.
+
+Do not stop after planning or generating mockups.
+
+The winning product is not the one with the most features. It is the one that solves an important real-world problem through the most reliable, understandable, secure and demonstrable workflow.
+
+**Build and deliver BidForge AI now.**

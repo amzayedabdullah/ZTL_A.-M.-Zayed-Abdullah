@@ -1,0 +1,38 @@
+{
+  "name": "ztl_a.-m.-zayed-abdullah",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test engine.test.js",
+    "smoke": "node smoke.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amzayedabdullah/ZTL_A.-M.-Zayed-Abdullah.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/amzayedabdullah/ZTL_A.-M.-Zayed-Abdullah/issues"
+  },
+  "homepage": "https://github.com/amzayedabdullah/ZTL_A.-M.-Zayed-Abdullah#readme",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.96.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  },
+  "private": true
+}
